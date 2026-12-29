@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="ubicame-pagina" content="14"><title>Ubícame</title>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="ubicame-pagina" content="15"><title>Ubícame</title>
 <style>
 :root{--bg:#121615;--panel:#1a201e;--line:#323b38;--tx:#efeade;--dim:#a3aca6;--me:#ffd23f;--ex:#7fe08f;--q:#ff9ecb;--tr:#8fc7ff}
 *{box-sizing:border-box}
@@ -148,6 +148,10 @@ body{grid-template-columns:188px minmax(0,1fr) 380px}body.u-corto{grid-template-
 .u-tr{display:flex;gap:14px;justify-content:space-between;align-items:flex-start;border-top:1px solid var(--line);padding:9px 0}h3+.u-tr,h3+div>.u-tr:first-child{border-top:0;padding-top:2px}.u-tr>div{flex:1;min-width:0}.u-tr>div>b,.u-tr small{display:block;line-height:1.45}.u-tr>div>b{font-weight:600}.u-tr>span{flex:none;max-width:120px;text-align:right;font-size:14px;line-height:1.35}.u-tr small b{display:inline;color:var(--tx);font-weight:600}
 .u-enl,#u-jefe .u-enl,.u-ficha .u-enl{display:inline;background:none!important;border:0;padding:0;margin:0!important;font:inherit;color:inherit;text-align:left;text-decoration:underline;text-decoration-color:#7b8882;text-underline-offset:3px;border-radius:3px}.u-enl:hover{color:var(--me)!important;text-decoration-color:var(--me)}
 .u-ladd{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding:8px 0}.u-ladd:first-child{border-top:0;margin-top:8px}.u-lno{flex:1;min-width:0;background:none!important;border:0;padding:0;text-align:left}.u-lno small{display:block;line-height:1.35}.u-lno:hover{color:var(--me)}.u-ladd>button:not(.u-lno){flex:none;padding:6px 11px;font-size:14px}
+.u-mfil{display:flex;gap:10px;align-items:center;margin-top:10px}.u-mfil select{flex:1;min-width:0}.u-mfil label{flex:none;color:var(--dim);font-size:14px;display:flex;align-items:center;gap:7px;margin:0}.u-mfil input{width:58px;padding:8px 6px;text-align:center;background:#0f1312;color:var(--tx);border:1px solid #56635e;border-radius:6px;font:inherit;font-size:16px;appearance:textfield;-moz-appearance:textfield}.u-mfil input::-webkit-inner-spin-button{appearance:none;margin:0}#u-mapas small{font-weight:400}
+.u-mprog{margin:12px 0 0}.u-mprog>div{height:6px;border-radius:3px;background:#2c3532;overflow:hidden}.u-mprog i{display:block;height:100%;background:var(--me);border-radius:3px}.u-mprog small{display:block;margin-top:5px}.u-mtabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:12px}.u-mtabs button{display:flex;align-items:baseline;gap:8px;text-align:left;padding:8px 11px;font-size:15px}.u-mtabs b{font-size:18px;font-variant-numeric:tabular-nums}.u-mtabs button[aria-pressed=true]{background:var(--me);border-color:var(--me);color:#191500}
+#u-mapas .u-mejor{grid-column:1/-1;border-color:#6d5f22;background:#25241a}#u-mapas .u-mejor i{font-style:normal;font-size:13px;font-weight:600;background:var(--me);color:#191500;border-radius:5px;padding:2px 7px;margin-left:9px;vertical-align:2px}#u-mapas .u-porque{color:var(--me)}
+.u-conv{display:flex;align-items:center;gap:12px;border:1px solid #6d5f22;background:#25241a;border-radius:8px;padding:10px 12px;margin:4px 0 6px;font-size:15px;line-height:1.35}.u-conv span{flex:1}.u-conv button{flex:none;max-width:45%}.u-ante{display:flex;align-items:flex-start;gap:10px;border-top:1px solid var(--line);padding:8px 0}.u-cab+.u-ante{border-top:0;padding-top:2px}.u-ante label{flex:1;min-width:0;display:flex;gap:9px;align-items:flex-start;margin:0;cursor:pointer}.u-ante label input{margin-top:3px}.u-ante label span{min-width:0}.u-ante small{display:block;line-height:1.35}.u-ante>button{padding:4px 10px;font-size:14px}.u-ok_ label span{color:var(--dim)}
 </style></head><body>
 <nav id="u-nav" aria-label="Secciones">
 <div class="u-marca"><b>Ubícame</b><button class="u-lateral" title="Encoger o abrir el menú" aria-label="Menú ancho"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v2.200H4V6zm0 5h16v2.200H4V11zm0 5h16v2.200H4V16z"/></svg></button></div>
@@ -171,12 +175,13 @@ body{grid-template-columns:188px minmax(0,1fr) 380px}body.u-corto{grid-template-
 <div data-hoja="raid" role="tabpanel">
 <p id="u-goons" class="u-alerta" role="status" hidden></p><section id="u-novedad" class="u-card" hidden></section>
 <section id="u-inicio" class="u-card" hidden></section>
+<section id="u-antes" hidden></section>
 <section id="u-punto" hidden></section>
 <section id="u-eqraid" hidden><h2>Tu equipo</h2><div></div></section>
 <section><h2>Quiero ir a</h2><select id="u-destino" aria-label="Destino"></select>
 <div class="u-ruta"><svg id="u-flecha" viewBox="-50 -50 100 100" aria-hidden="true"><circle r="47" fill="none" stroke="#46524e" stroke-width="2"/><path id="u-punta" d="M0-36 L24 26 L0 13 L-24 26Z" fill="#46524e"/></svg><div><div id="u-dist">–</div><div id="u-giro" class="u-dim"></div></div></div>
 <div id="u-req"></div><div id="u-salf"></div><div class="u-fila"><button id="u-ruta">Loot de camino</button><select id="u-largo" aria-label="Rodeo de la ruta" style="width:auto;flex:1"><option value="1.3">Poco rodeo</option><option value="1.7" selected>Rodeo normal</option><option value="2.6">Mucho rodeo</option></select></div><label class="u-op"><input id="u-rhab" type="checkbox" checked><span>Usar mis llaves en la ruta</span></label><div id="u-paradas" class="u-filas"></div></section>
-<section><h2>Cerca de ti</h2><div id="u-cerca" class="u-filas u-dim"></div></section>
+<section id="u-cercas"><h2>Cerca de ti</h2><div id="u-cerca" class="u-filas u-dim"></div></section>
 <section id="u-kraid" hidden><h2>Puertas que puedes abrir</h2><div id="u-kcerca"></div></section>
 <section><h2>Tus misiones aquí</h2><div id="u-aqui" class="u-filas u-dim"></div></section>
 </div>
@@ -194,7 +199,7 @@ body{grid-template-columns:188px minmax(0,1fr) 380px}body.u-corto{grid-template-
 </div>
 <div data-hoja="misiones" role="tabpanel" hidden>
 <section><h2 id="u-tm" hidden>Misiones</h2><input type="search" id="u-buscar" placeholder="Buscar misión en todos los mapas" aria-label="Buscar misión">
-<label class="u-op"><input type="checkbox" id="u-solo"><span>Ver solo las que llevo</span></label><button id="u-nueva" style="margin-top:12px">Añadir misión a mano</button><div id="u-lista" class="u-dim"></div></section>
+<div class="u-mfil"><select id="u-mven" aria-label="Comerciante"></select><label>Tu nivel <input type="number" id="u-mniv" min="1" max="79" inputmode="numeric" placeholder="–"></label></div><div id="u-mprog" class="u-mprog"><div><i id="u-mbar"></i></div><small id="u-mtxt"></small></div><div id="u-mtabs" class="u-mtabs" role="group" aria-label="Qué misiones ver"></div><div id="u-lista" class="u-dim"></div><button id="u-nueva" style="margin-top:16px">Añadir misión a mano</button></section>
 </div>
 <div data-hoja="lista" role="tabpanel" hidden>
 <section><h2>Añadir un objeto</h2><input type="search" id="u-ladd" placeholder="Bujía, tornillos, Slick…" aria-label="Buscar un objeto para la lista"><div id="u-lhalla"></div></section>
@@ -284,7 +289,7 @@ const guarda=(k,v)=>{try{localStorage.setItem('customs-'+k,JSON.stringify(v))}ca
 const carga=(k,d)=>{try{return JSON.parse(localStorage.getItem('customs-'+k))??d}catch{return d}};
 let idioma=+carga('idioma',0),modo=carga('modo','pve'),D=null,yo=null,rastro=[],destino=null,rutaP=[],vista={x:0,y:0,w:1000},simula=false,anota=false,hallado=null;
 {const v=carga('activas',null);if(Array.isArray(v)&&!carga('misM',null))guarda('misM',{[modo]:{a:v,h:[]}})} // antes eran comunes a todos los modos
-let plegM=carga('plegm',{}),ocuM=carga('ocum',[]),misM=carga('misM',{}),activas,hechas,necC=null;
+let plegM=carga('plegm',{}),ocuM=carga('ocum',[]),misM=carga('misM',{}),activas,hechas,necC=null,tabM=carga('tabm',''),vendM=carga('vendm',''),nivelJ=carga('nivelj',{});if(!['llevo','si','no','hecha'].includes(tabM))tabM='llevo';
 const cogeMis=()=>{necC=null;const m=misM[modo]||{a:[],h:[]};activas=new Set(m.a);hechas=new Set(m.h)};cogeMis();
 const guardaMis=()=>{necC=null;misM[modo]={a:[...activas],h:[...hechas]};guarda('misM',misM);preparaFotos()};
 const alias=carga('alias',{}),notas=carga('notas',{}),sitioK=carga('sitiok',{});let hab=null,trasC=null,trayendoH=false;
@@ -1068,7 +1073,7 @@ if(window.MOTOR){
   let visto='';const firma=()=>JSON.stringify({...MOTOR.estado,mirado:0});pintaProg();visto=firma();setInterval(async()=>{try{await MOTOR.mira()}catch{return}if(firma()!==visto){visto=firma();pintaProg()}},5000)}
 
 // ---- Copia de seguridad ----
-const DE_COPIA={idioma:'number',modo:'string',misM:'object',alias:'object',llaves:'object',llavero:'object',notas:'object',capas:'object',minimo:'number',propias:'object',volumen:'number',compra:'object',previo:'object',mapa:'string',voz:'boolean',vozm:'boolean',vozc:'boolean',vozt:'boolean',auto:'boolean',automis:'boolean',regHasta:'string',focoCerrado:'boolean',conuntar:'number',corto:'boolean',sinpanel:'boolean',apodo:'string',simb:'object',minp:'string',resalta:'boolean',escribep:'boolean',sincerr:'boolean',vistas:'object',ocum:'object',verequipo:'boolean',abala:'string',ultb:'object',sitiok:'object',refugio:'object',vendn:'object',rhab:'boolean'};
+const DE_COPIA={idioma:'number',modo:'string',misM:'object',alias:'object',llaves:'object',llavero:'object',notas:'object',capas:'object',minimo:'number',propias:'object',volumen:'number',compra:'object',previo:'object',mapa:'string',voz:'boolean',vozm:'boolean',vozc:'boolean',vozt:'boolean',auto:'boolean',automis:'boolean',regHasta:'string',focoCerrado:'boolean',conuntar:'number',corto:'boolean',sinpanel:'boolean',apodo:'string',simb:'object',minp:'string',resalta:'boolean',escribep:'boolean',sincerr:'boolean',vistas:'object',ocum:'object',verequipo:'boolean',abala:'string',ultb:'object',sitiok:'object',refugio:'object',vendn:'object',rhab:'boolean',tabm:'string',vendm:'string',nivelj:'object'};
 $('guardar').onclick=()=>{const v={};for(const k in DE_COPIA){const x=carga(k,null);if(x!==null)v[k]=x}const f=new Date(),n=`ubicame-copia-${f.getFullYear()}-${String(f.getMonth()+1).padStart(2,'0')}-${String(f.getDate()).padStart(2,'0')}.json`,a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'ubicame',version:1,fecha:f.toISOString(),datos:v},null,1)],{type:'application/json'}));a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);$('copia').textContent=`Copia guardada en tus descargas: ${n}`};
 $('traer').onclick=()=>$('fich').click();
@@ -1141,27 +1146,16 @@ function tareas(){
   return L.sort((a,z)=>nom(a.n).localeCompare(nom(z.n)));
 }
 const largas=new Set();
-function listar(){
-  const c=$('lista'),b=limpio($('buscar').value.trim()),solo=$('solo').checked;c.replaceChildren();$('tm').textContent='Misiones';
-  const T=tareas().filter(m=>limpio(m.n.join(' ')).includes(b));
-  if(!D){const p=parrafo(avisoDatos);p.style.marginTop='10px';c.append(p)}
-  const llevo=T.filter(m=>activas.has(m.id)),aqui=llevo.filter(m=>m.t<3),fuera=llevo.filter(m=>m.t===3),libres=solo?[]:T.filter(m=>!activas.has(m.id)),resto=b?libres:libres.filter(m=>!hechas.has(m.id));
-  const grupo=(id,t,l,abierto)=>{if(!l.length)return;const h=document.createElement('div');h.className='u-cab';h.textContent=`${t} (${l.length})`;c.append(h);const tope=abierto||b||largas.has(id)?l.length:0;l.slice(0,tope).forEach(m=>c.append(tarjeta(m)));if(!tope)c.append(boton('Mostrar',()=>{largas.add(id);listar()}));else if(!abierto&&!b)h.append(' ',Object.assign(boton('Ocultar',()=>{largas.delete(id);listar()}),{style:'padding:2px 8px;font-size:13px'}))};
-  grupo('ll','Llevas y puedes hacer en '+M.nombre,aqui,true);grupo('lo','Llevas, pero son de otros mapas',fuera,true);
-  grupo('a','Con sitio marcado en '+M.nombre,resto.filter(m=>m.t===0),true);grupo('b',`En ${M.nombre}, sin sitio concreto`,resto.filter(m=>m.t===1));grupo('c','En cualquier mapa o para entregar',resto.filter(m=>m.t===2));grupo('d','De otros mapas',b?resto.filter(m=>m.t===3):[]);
-  if(!b)grupo('h','Completadas',libres.filter(m=>hechas.has(m.id)));
-  aqui_();
-  if(D&&!c.children.length)c.append(parrafo(solo&&!b?'Marca las misiones que llevas y saldrán aquí.':'No encuentro esa misión. Si es de la temporada, elige el modo Temporada en Ajustes. Si no, añádela a mano.'));
-}
 function aqui_(){ // resumen de la pestaña Raid
+  pintaAntes();$('cercas').hidden=!yo;
   const c=$('aqui'),l=tareas().filter(m=>activas.has(m.id)&&m.t<3),n=$('nmis');n.hidden=!activas.size;n.textContent=activas.size;c.replaceChildren();
   if(!l.length){c.append(parrafo('No llevas ninguna misión marcada para este mapa.'),boton('Elegir misiones',()=>hoja('misiones')));return}
   for(const m of l){const P=puntosMis(m),b=document.createElement('button'),p=document.createElement('span'),t=document.createElement('b'),s=document.createElement('small');p.className='u-punto';p.style.background='var(--q)';t.textContent=nom(m.n);const cer=yo&&P.length?P.reduce((a,b)=>lejos(yo,b)<lejos(yo,a)?b:a):P[0];s.textContent=!P.length?'ver qué hacer':yo?metros(lejos(yo,cer))+' m':'guiarme';const gk=gruposK(m),fk=gk.filter(g=>!g.some(sirve));if(gk.length){const e=document.createElement('small');e.style.display='block';e.className=fk.length?'u-no':'u-si';e.textContent=fk.length?'Te falta: '+fk.map(grupoT).join(', '):'Tienes la llave';t.append(e)}b.append(p,t,s);b.onclick=()=>P.length?guiar(cer):(hoja('misiones'),$('buscar').value='',listar(),$('lista').scrollIntoView());c.append(b)}
 }
 function tarjeta(m){ // pulsar el nombre solo abre o cierra; llevarla, completarla y abandonarla van con su botón
-  const id=m.id,llevo=activas.has(id),hecha=!llevo&&hechas.has(id),x=D?.lista.find(q=>q.id===id),ab=plegM[id]??(llevo&&m.t<3),d=document.createElement('div'),cb=document.createElement('div'),n=document.createElement('button'),t=document.createElement('span'),pl=(v,f)=>{plegM[id]=v;guarda('plegm',plegM);if(f!==false){listar();document.querySelector(`.u-mision[data-m="${CSS.escape(id)}"] .u-mnom`)?.focus()}};
-  d.className='u-mision';d.dataset.m=id;cb.className='u-mcab';n.className='u-mnom';n.setAttribute('aria-expanded',ab);t.textContent=nom(m.n);const otro=m.n[1-idioma];if(otro!==nom(m.n)){const e=document.createElement('small');e.textContent=otro;t.append(e)}
-  n.append(t,Object.assign(document.createElement('i'),{textContent:'▾'}));n.onclick=()=>pl(!ab);const oc=llevo&&ocuM.includes(id);if(llevo)cb.append(botonS('mis:'+id,nom(m.n)));cb.append(n);if(oc){d.classList.add('u-ocu');t.append(Object.assign(document.createElement('small'),{textContent:'Oculta en el mapa'}))}if(llevo){const v=boton('',()=>{verMis(id,oc);document.querySelector(`.u-mision[data-m="${CSS.escape(id)}"] .u-ojo`)?.focus()},'u-ojo');v.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 5C7 5 3 8.200 1 12c2 3.800 6 7 11 7s9-3.200 11-7c-2-3.800-6-7-11-7zm0 2.500a4.500 4.500 0 1 1 0 9 4.500 4.500 0 0 1 0-9zm0 2a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5z"/>${oc?'<path d="M3.500 2 22 20.500 20.500 22 2 3.500z"/>':''}</svg>`;v.title=oc?'Mostrar en el mapa':'No mostrar en el mapa';v.setAttribute('aria-label',v.title+': '+nom(m.n));cb.append(v)}if(!llevo&&!hecha&&!ab){const b=boton('La llevo',()=>{delete plegM[id];ponMision(id,'llevo')},'u-lleva');b.setAttribute('aria-label','Llevo la misión '+nom(m.n));cb.append(b)}d.append(cb);
+  const id=m.id,llevo=activas.has(id),hecha=!llevo&&hechasT().has(id),x=D?.lista.find(q=>q.id===id),ab=plegM[id]??(llevo&&m.t<3),d=document.createElement('div'),cb=document.createElement('div'),n=document.createElement('button'),t=document.createElement('span'),pl=(v,f)=>{plegM[id]=v;guarda('plegm',plegM);if(f!==false){listar();document.querySelector(`.u-mision[data-m="${CSS.escape(id)}"] .u-mnom`)?.focus()}};
+  d.className='u-mision';d.dataset.m=id;cb.className='u-mcab';n.className='u-mnom';n.setAttribute('aria-expanded',ab);t.textContent=nom(m.n);const otro=m.n[1-idioma];if(otro!==nom(m.n)){const e=document.createElement('small');e.textContent=otro;t.append(e)}const pie=pieM(m);if(pie){const e=document.createElement('small');e.textContent=pie;if(m.es==='no')e.className='u-poca';t.append(e)}
+  n.append(t,Object.assign(document.createElement('i'),{textContent:'▾'}));n.onclick=()=>pl(!ab);const oc=llevo&&ocuM.includes(id);if(llevo)cb.append(botonS('mis:'+id,nom(m.n)));cb.append(n);if(oc){d.classList.add('u-ocu');t.append(Object.assign(document.createElement('small'),{textContent:'Oculta en el mapa'}))}if(llevo){const v=boton('',()=>{verMis(id,oc);document.querySelector(`.u-mision[data-m="${CSS.escape(id)}"] .u-ojo`)?.focus()},'u-ojo');v.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 5C7 5 3 8.200 1 12c2 3.800 6 7 11 7s9-3.200 11-7c-2-3.800-6-7-11-7zm0 2.500a4.500 4.500 0 1 1 0 9 4.500 4.500 0 0 1 0-9zm0 2a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5z"/>${oc?'<path d="M3.500 2 22 20.500 20.500 22 2 3.500z"/>':''}</svg>`;v.title=oc?'Mostrar en el mapa':'No mostrar en el mapa';v.setAttribute('aria-label',v.title+': '+nom(m.n));cb.append(v)}if(!llevo&&!hecha&&!ab&&m.es!=='no'){const b=boton('La llevo',()=>{delete plegM[id];ponMision(id,'llevo')},'u-lleva');b.setAttribute('aria-label','Llevo la misión '+nom(m.n));cb.append(b)}d.append(cb);
   if(!ab)return d;
   const ul=document.createElement('ul');
   if(m.t===3){const li=document.createElement('li');li.textContent='Se hace en: '+m.ms.map(k=>MAPAS[k]?.nombre||'otro mapa').join(', ');ul.append(li)}
@@ -1172,7 +1166,7 @@ function tarjeta(m){ // pulsar el nombre solo abre o cierra; llevarla, completar
   if(m.rara){const li=document.createElement('li'),e=document.createElement('select');e.setAttribute('aria-label','¿Cuál es?');e.add(new Option('¿Cuál es?',''));UNTAR.forEach(u=>e.add(new Option(u.n,u.id)));e.onchange=()=>{if(!e.value)return;alias[m.id]=e.value;guarda('alias',alias);activas.delete(m.id);activas.add(e.value);guardaMis();listar();cambio()};li.append(e);ul.append(li)}
   if(m.mia){const li=document.createElement('li');li.className='u-fila';li.append(boton('Poner su punto en el mapa',()=>{ponSimula(false);ponAnota(true);marcando=m.id;aviso('Haz clic en el mapa donde sea la misión.')}),boton('Borrar misión',()=>{const p0=propias,a=new Set(activas),fin=()=>{guarda('propias',propias);guardaMis();listar();cambio()};propias=propias.filter(p=>p.id!==m.id);activas.delete(m.id);fin();deshacer(`Has borrado "${nom(m.n)}".`,()=>{propias=p0;activas=a;fin()})}));ul.append(li)}
   d.append(ul);const pr=premioT(x);if(pr){const p=parrafo(pr),b=document.createElement('b');b.textContent='Te da: ';p.prepend(b);p.className='u-mpre';d.append(p)}
-  const f=document.createElement('div');f.className='u-fila u-macc';if(!llevo&&!hecha)f.append(boton('La llevo',()=>ponMision(id,'llevo'),'u-main'));if(!hecha&&!m.mia)f.append(boton('Completada',()=>ponMision(id,'hecha'),llevo?'u-main':''));if(llevo)f.append(boton(oc?'Mostrar en el mapa':'No mostrar en el mapa',()=>verMis(id,oc)));if(llevo&&!m.mia)f.append(preguntaA(id));if(hecha)f.append(boton('No la he hecho',()=>ponMision(id,'nada')));if(x)f.append(boton('Más información',()=>abreMision(id)));if(f.childNodes.length)d.append(f);return d;
+  const f=document.createElement('div');f.className='u-fila u-macc';if(!llevo&&!hecha)f.append(boton('La llevo',()=>ponMision(id,'llevo'),'u-main'));if(!hecha&&!m.mia)f.append(boton('Completada',()=>ponMision(id,'hecha'),llevo?'u-main':''));if(llevo)f.append(boton(oc?'Mostrar en el mapa':'No mostrar en el mapa',()=>verMis(id,oc)));if(llevo&&!m.mia)f.append(preguntaA(id));if(hecha&&hechas.has(id))f.append(boton('No la he hecho',()=>ponMision(id,'nada')));if(x)f.append(boton('Más información',()=>abreMision(id)));if(f.childNodes.length)d.append(f);return d;
 }
 function verMis(id,si){ocuM=ocuM.filter(x=>x!==id);if(si)on.add('mis');else ocuM.push(id);guarda('ocum',ocuM);listar();cambio()} // esconde sus iconos y los de los objetos que pide; sigue siendo tuya
 function preguntaA(id,luego){ // abandonar pide confirmación en el mismo sitio
@@ -1187,7 +1181,6 @@ $('nueva').onclick=()=>{
   const n=document.createElement('input'),t=document.createElement('input'),s=document.createElement('select');n.placeholder='Nombre de la misión';n.setAttribute('aria-label','Nombre de la misión');t.placeholder='Qué hay que hacer';t.setAttribute('aria-label','Qué hay que hacer');n.maxLength=80;t.maxLength=200;s.setAttribute('aria-label','Dónde se hace');s.style.marginBottom='8px';s.add(new Option('En cualquier mapa',''));for(const k in MAPAS)s.add(new Option('En '+MAPAS[k].nombre,k));
   abrirFicha('Misión nueva',n,t,s,boton('Guardar',()=>{if(!n.value.trim())return n.focus();const id='mia-'+Date.now();propias.push({id,n:n.value.trim(),d:t.value.trim(),m:s.value});activas.add(id);on.add('mis');guarda('propias',propias);guardaMis();cerrarFicha();listar();cambio()},'u-main'));n.focus();
 };
-$('buscar').oninput=listar;$('solo').onchange=listar;
 
 // ---- Mapa, idioma, modo y datos ----
 function salidas(){const m=datos();const hayUN=e=>m.ex.some(x=>x.un&&Math.hypot(x.p[0]-e.p[0],x.p[2]-e.p[2])<3);SALIDAS=m&&m.ex.length?m.ex.filter(e=>modo==='pvp-season'?e.un||!/V-Ex/.test(e.n[1])||!hayUN(e):!e.un).map(e=>({id:e.id,n:e.n,f:e.f,pide:e.pide,x:e.p[0],y:e.p[1],z:e.p[2]})).filter(e=>{const[u,v]=aMapa(e),g=15+.1*Math.max(W,H);return entre(u,-g,W+g)&&entre(v,-g,H+g)}):M.salidas}
@@ -1209,7 +1202,7 @@ async function cargarDatos(forzar){
   const mio=++turno,m=modo,nm=MODO[m],c=$('datos');c.replaceChildren(`Cargando datos de ${nm}…`);avisoDatos='Cargando misiones…';let fase='descarga';
   const listo=()=>{c.replaceChildren(`Datos de ${nm} del ${new Date(D.t).toLocaleString('es-ES',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}. `,Object.assign(boton('Actualizar',()=>cargarDatos(true)),{style:'padding:3px 8px;font-size:13px'}))};
   const g=await bdLee('datos-'+m).catch(()=>null);if(mio!==turno)return;
-  if(g&&g.v===14){D=g;refrescar();listo();if(!forzar&&Date.now()-g.t<12*36e5)return}
+  if(g&&g.v===15){D=g;refrescar();listo();if(!forzar&&Date.now()-g.t<12*36e5)return}
   if(!g)c.textContent=`Descargando datos de ${nm}. La primera vez tarda un poco más.`;
   try{
     const R=await Promise.all(['maps','maps_es','maps_en','tasks','tasks_es','tasks_en','items','items_es','items_en'].map(p=>fetch(`https://json.tarkov.dev/${m}/${p}`,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('el servidor responde '+r.status);return r.json()})));
@@ -1223,7 +1216,7 @@ async function cargarDatos(forzar){
 }
 const verVol=()=>{$('volumen').value=volumen;$('volt').textContent=volumen+' %'};
 $('volumen').oninput=e=>{volumen=+e.target.value;verVol()};$('volumen').onchange=()=>{guarda('volumen',volumen);decir('Así de alto te hablo')};
-for(const i of['borrar','paqui','solo','rhab']){$(i).checked=carga(i,i==='rhab');$(i).addEventListener('change',e=>{if(i!=='borrar')guarda(i,e.target.checked)})}
+for(const i of['borrar','paqui','rhab']){$(i).checked=carga(i,i==='rhab');$(i).addEventListener('change',e=>{if(i!=='borrar')guarda(i,e.target.checked)})}
 for(const i of['porden','borden','kver','largo']){const v=carga(i,null),e=$(i);if([...e.options].some(o=>o.value===v))e.value=v;e.addEventListener('change',()=>guarda(i,e.value))}
 for(const i of['voz','vozm','vozc','vozt','auto','automis']){$(i).checked=carga(i,true);$(i).addEventListener('change',e=>guarda(i,e.target.checked))}
 /*CONSULTA*/

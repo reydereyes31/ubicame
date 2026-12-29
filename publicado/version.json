@@ -1,12 +1,12 @@
 {
  "motor": 1,
  "motorSha": "684a5bbbc617d4dec79077fa0f5b7bdf829aa00494f27d112466b037f3c8a010",
- "pagina": 14,
- "paginaSha": "f8ed8a674f9dfd7d2be35afe31e3b24026b16aff71b7a42532ed7d3ce0ec6c5a",
+ "pagina": 15,
+ "paginaSha": "7e5632e32e88b6aa47eafd757d4888ca9dba832d27817749d4eb68d940396a56",
  "minMotor": 1,
  "novedades": [
-  "Ficha de cada objeto: qué trueques haces con él, cuáles te lo dan, con qué comerciante y nivel, qué se fabrica y qué misiones lo piden",
-  "Búscalo con Ctrl K o pulsa su nombre en la lista",
-  "La lista tiene su propio apartado en el menú, con buscador para añadir objetos"
+  "Misiones: lo que llevas, lo que puedes coger, lo bloqueado y lo completado, con porcentaje por comerciante",
+  "Al elegir mapa, te digo cuál te conviene y por qué",
+  "Raid: qué llevar antes de salir, hasta que haces la primera captura"
  ]
 }
