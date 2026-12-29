@@ -1,12 +1,12 @@
 {
  "motor": 1,
  "motorSha": "684a5bbbc617d4dec79077fa0f5b7bdf829aa00494f27d112466b037f3c8a010",
- "pagina": 3,
- "paginaSha": "8dc86b40c64d823d44e2e08b632d907b97e30d01ddbb56fa1fdd3933df412615",
+ "pagina": 4,
+ "paginaSha": "94bf9fc0b1b2f352e4351be6300ecf6b2f50cc0d02dbc7830532e1fe3b7f0783",
  "minMotor": 1,
  "novedades": [
-  "La lista de la compra ya es una capa más del mapa: todos los ticks funcionan siempre",
-  "Marca qué objetos ver y pulsa Conseguido cuando los tengas",
-  "Buscar un objeto ya no bloquea el resto del mapa"
+  "Cada puerta te dice qué hay detrás, con fotos de la wiki",
+  "La ruta de loot tiene en cuenta tus llaves y sus usos",
+  "Puedes marcar si una caja está tras una puerta"
  ]
 }

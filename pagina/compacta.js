@@ -36,8 +36,8 @@ function compactar(R,indice,cajas){
   // Precios: [es, en, id, ancho, alto, media 24 h, el más barato, mín 24 h, máx 24 h, cambio 48 h %, ofertas, tendero, le paga, valor base, prohibido en el Flea, nivel, corto en, es referencia]
   const px=[];for(const i of Object.values(I.data.items)){if(i.types?.includes('preset'))continue;const t=tienda(i);if(!i.avg24hPrice&&!i.lastLowPrice&&!t)continue;
     px.push([...ti(i.name),i.id,ancho(i),alto(i),i.avg24hPrice||0,i.lastLowPrice||0,i.low24hPrice||0,i.high24hPrice||0,i.changeLast48hPercent||0,i.lastOfferCount||0,t?.trader||'',t?.priceRUB||0,i.basePrice||0,i.types?.includes('noFlea')?1:0,i.minLevelForFlea||0,ti(i.shortName)[1],i.ref?1:0])}
-  // Llaves: [es, en, id, usos de nueva (0 = sin límite o sin dato)]
-  const kl=Object.values(I.data.items).filter(i=>i.types?.includes('keys')).map(i=>[...ti(i.name),i.id,i.properties?.uses||0]);
+  // Llaves: [es, en, id, usos de nueva (0 = sin límite o sin dato), página de la wiki]
+  const kl=Object.values(I.data.items).filter(i=>i.types?.includes('keys')).map(i=>[...ti(i.name),i.id,i.properties?.uses||0,i.wikiLink?.split('/wiki/')[1]||'']);
   // Balas: [es, en, id, calibre, tipo, proyectiles, daño, penetración, daño armadura %, fragmentación, retroceso, precisión, velocidad, sangrado leve, grave, [[tendero, nivel, precio ₽, misión]]]
   const am=Object.values(I.data.items).filter(i=>i.properties?.propertiesType==='ItemPropertiesAmmo').map(i=>{const p=i.properties;return[...ti(i.name),i.id,p.caliber,p.ammoType,p.projectileCount||1,p.damage||0,p.penetrationPower||0,p.armorDamage||0,p.fragmentationChance||0,p.recoilModifier||0,p.accuracyModifier||0,p.initialSpeed||0,p.lightBleedModifier||0,p.heavyBleedModifier||0,(i.buyFromTrader||[]).map(t=>[t.trader,t.minTraderLevel||1,t.priceRUB,t.taskUnlock||0])]});
   const deA=new Set(am.map(a=>a[2])),ar=Object.values(I.data.items).filter(i=>i.properties?.propertiesType==='ItemPropertiesWeapon'&&!i.types?.includes('preset')).map(i=>[...ti(i.name),i.id,i.properties.caliber||'',(i.properties.allowedAmmo||[]).filter(x=>deA.has(x)),...ti(i.shortName)]).filter(a=>a[4].length);
@@ -54,5 +54,5 @@ function compactar(R,indice,cajas){
   const tasa=I.data.fleaMarket?.sellOfferFeeRate||.05;
   const tipos={};for(const c of Object.values(md.lootContainers))tipos[c.normalizedName]??=tm(c.name);
   const cj=(cajas||[]).map(obj);
-  return{v:11,jf,jt,kl,am,ar,t:Date.now(),px,tasa,objs,tipos,mapas,lista,cj};
+  return{v:12,jf,jt,kl,am,ar,t:Date.now(),px,tasa,objs,tipos,mapas,lista,cj};
 }

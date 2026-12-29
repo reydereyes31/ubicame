@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="ubicame-pagina" content="3"><title>Ubícame</title>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="ubicame-pagina" content="4"><title>Ubícame</title>
 <style>
 :root{--bg:#121615;--panel:#1a201e;--line:#323b38;--tx:#efeade;--dim:#a3aca6;--me:#ffd23f;--ex:#7fe08f;--q:#ff9ecb;--tr:#8fc7ff}
 *{box-sizing:border-box}
@@ -126,7 +126,7 @@ footer{padding:14px 20px;font-size:12px;color:var(--dim)}footer a{color:inherit}
 <section id="u-punto" hidden></section>
 <section><h2>Quiero ir a</h2><select id="u-destino" aria-label="Destino"></select>
 <div class="u-ruta"><svg id="u-flecha" viewBox="-50 -50 100 100" aria-hidden="true"><circle r="47" fill="none" stroke="#46524e" stroke-width="2"/><path id="u-punta" d="M0-36 L24 26 L0 13 L-24 26Z" fill="#46524e"/></svg><div><div id="u-dist">–</div><div id="u-giro" class="u-dim"></div></div></div>
-<div id="u-req"></div><div class="u-fila"><button id="u-ruta">Loot de camino</button><select id="u-largo" aria-label="Rodeo de la ruta" style="width:auto;flex:1"><option value="1.3">Poco rodeo</option><option value="1.7" selected>Rodeo normal</option><option value="2.6">Mucho rodeo</option></select></div><div id="u-paradas" class="u-filas"></div></section>
+<div id="u-req"></div><div class="u-fila"><button id="u-ruta">Loot de camino</button><select id="u-largo" aria-label="Rodeo de la ruta" style="width:auto;flex:1"><option value="1.3">Poco rodeo</option><option value="1.7" selected>Rodeo normal</option><option value="2.6">Mucho rodeo</option></select></div><label class="u-op"><input id="u-rhab" type="checkbox" checked><span>Usar mis llaves en la ruta</span></label><div id="u-paradas" class="u-filas"></div></section>
 <section><h2>Cerca de ti</h2><div id="u-cerca" class="u-filas u-dim"></div></section>
 <section><h2>Tus misiones aquí</h2><div id="u-aqui" class="u-filas u-dim"></div></section>
 </div>
@@ -5747,8 +5747,8 @@ function compactar(R,indice,cajas){
   // Precios: [es, en, id, ancho, alto, media 24 h, el más barato, mín 24 h, máx 24 h, cambio 48 h %, ofertas, tendero, le paga, valor base, prohibido en el Flea, nivel, corto en, es referencia]
   const px=[];for(const i of Object.values(I.data.items)){if(i.types?.includes('preset'))continue;const t=tienda(i);if(!i.avg24hPrice&&!i.lastLowPrice&&!t)continue;
     px.push([...ti(i.name),i.id,ancho(i),alto(i),i.avg24hPrice||0,i.lastLowPrice||0,i.low24hPrice||0,i.high24hPrice||0,i.changeLast48hPercent||0,i.lastOfferCount||0,t?.trader||'',t?.priceRUB||0,i.basePrice||0,i.types?.includes('noFlea')?1:0,i.minLevelForFlea||0,ti(i.shortName)[1],i.ref?1:0])}
-  // Llaves: [es, en, id, usos de nueva (0 = sin límite o sin dato)]
-  const kl=Object.values(I.data.items).filter(i=>i.types?.includes('keys')).map(i=>[...ti(i.name),i.id,i.properties?.uses||0]);
+  // Llaves: [es, en, id, usos de nueva (0 = sin límite o sin dato), página de la wiki]
+  const kl=Object.values(I.data.items).filter(i=>i.types?.includes('keys')).map(i=>[...ti(i.name),i.id,i.properties?.uses||0,i.wikiLink?.split('/wiki/')[1]||'']);
   // Balas: [es, en, id, calibre, tipo, proyectiles, daño, penetración, daño armadura %, fragmentación, retroceso, precisión, velocidad, sangrado leve, grave, [[tendero, nivel, precio ₽, misión]]]
   const am=Object.values(I.data.items).filter(i=>i.properties?.propertiesType==='ItemPropertiesAmmo').map(i=>{const p=i.properties;return[...ti(i.name),i.id,p.caliber,p.ammoType,p.projectileCount||1,p.damage||0,p.penetrationPower||0,p.armorDamage||0,p.fragmentationChance||0,p.recoilModifier||0,p.accuracyModifier||0,p.initialSpeed||0,p.lightBleedModifier||0,p.heavyBleedModifier||0,(i.buyFromTrader||[]).map(t=>[t.trader,t.minTraderLevel||1,t.priceRUB,t.taskUnlock||0])]});
   const deA=new Set(am.map(a=>a[2])),ar=Object.values(I.data.items).filter(i=>i.properties?.propertiesType==='ItemPropertiesWeapon'&&!i.types?.includes('preset')).map(i=>[...ti(i.name),i.id,i.properties.caliber||'',(i.properties.allowedAmmo||[]).filter(x=>deA.has(x)),...ti(i.shortName)]).filter(a=>a[4].length);
@@ -5765,7 +5765,7 @@ function compactar(R,indice,cajas){
   const tasa=I.data.fleaMarket?.sellOfferFeeRate||.05;
   const tipos={};for(const c of Object.values(md.lootContainers))tipos[c.normalizedName]??=tm(c.name);
   const cj=(cajas||[]).map(obj);
-  return{v:11,jf,jt,kl,am,ar,t:Date.now(),px,tasa,objs,tipos,mapas,lista,cj};
+  return{v:12,jf,jt,kl,am,ar,t:Date.now(),px,tasa,objs,tipos,mapas,lista,cj};
 }
 
 // Requisitos de las extracciones. Clave: nombre en inglés de tarkov.dev. Valor: etiquetas cortas separadas por "; " y, tras " # ", una explicación.
@@ -5868,7 +5868,7 @@ let idioma=+carga('idioma',0),modo=carga('modo','pve'),D=null,yo=null,rastro=[],
 let misM=carga('misM',{}),activas,hechas;
 const cogeMis=()=>{const m=misM[modo]||{a:[],h:[]};activas=new Set(m.a);hechas=new Set(m.h)};cogeMis();
 const guardaMis=()=>{misM[modo]={a:[...activas],h:[...hechas]};guarda('misM',misM);preparaFotos()};
-const alias=carga('alias',{}),notas=carga('notas',{});
+const alias=carga('alias',{}),notas=carga('notas',{}),sitioK=carga('sitiok',{});let hab=null,trasC=null,trayendoH=false;
 // Llavero, uno por modo: {modo: {id de llave: usos que quedan, o null si no se han apuntado}}
 let llavero=carga('llavero',null);if(!llavero){const v=carga('llaves',[]);llavero=v.length?{[modo]:Object.fromEntries(v.map(i=>[i,null]))}:{};guarda('llavero',llavero)}
 const misK=()=>llavero[modo]??={},esMia=id=>Object.hasOwn(misK(),id),sirve=id=>esMia(id)&&misK()[id]!==0;
@@ -5941,14 +5941,14 @@ function lista(){ // [{i, id, q, fir, de, c, ya}]
 let puntos=[],zonas=[],cuenta={};
 const esUN=j=>/untar/i.test(j.k),esIA=j=>j.k==='bear'||j.k==='usec';
 function montar(){ // reúne todo lo que existe en el mapa y marca lo encendido
-  puntos=[];zonas=[];cuenta={};const m=datos(),busco=lista().filter(x=>!x.ya&&enMapaL(x.id));if(hallado!=null&&!busco.some(b=>b.i===hallado))busco.push({i:hallado,c:'#ff9a3d'});
+  puntos=[];zonas=[];cuenta={};calcTras();const m=datos(),busco=lista().filter(x=>!x.ya&&enMapaL(x.id));if(hallado!=null&&!busco.some(b=>b.i===hallado))busco.push({i:hallado,c:'#ff9a3d'});
   const pon=(k,o)=>{cuenta[k]=(cuenta[k]||0)+1;const g=k.split(':')[0];if(g!==k)cuenta[g]=(cuenta[g]||0)+1;if(on.has(k)||o.fijo||o.h){[o.u,o.v]=aMapa(o);o.k=k;puntos.push(o)}if(o.h)cuenta.lista=(cuenta.lista||0)+1};
   for(const s of SITIOS)cuenta.zonas=(cuenta.zonas||0)+1;
   if(m){
-    for(const[t,x,y,z,tpl]of m.cont){let pr=0,col,varios;if(busco.length){const d=dentro(M.k,tpl);varios=busco.map(b=>[b.i,d.get(b.i)||0,b.c]).filter(a=>a[1]).sort((a,b)=>b[1]-a[1]);if(varios.length){pr=varios[0][1];col=varios[0][2]}else varios=undefined}const h=pr>0;pon('cont:'+t,{x,y,z,n:D.tipos[t]||t,tipo:t,tpl,pr,varios,c:h?col:COL[tipoC(t)[0]],s:h?(pr>=5?8:pr>=1?7:pr>=.3?5:4):5,suave:h&&pr<.3,w:h?(pr>=1?8:pr>=.3?4:1):tipoC(t)[1],h})}
+    for(const[t,x,y,z,tpl]of m.cont){let pr=0,col,varios;if(busco.length){const d=dentro(M.k,tpl);varios=busco.map(b=>[b.i,d.get(b.i)||0,b.c]).filter(a=>a[1]).sort((a,b)=>b[1]-a[1]);if(varios.length){pr=varios[0][1];col=varios[0][2]}else varios=undefined}const h=pr>0,tr=trasDe({x,y,z}),cer=tr&&!sirve(tr.id);pon('cont:'+t,{x,y,z,tras:tr,n:D.tipos[t]||t,tipo:t,tpl,pr,varios,c:h?col:COL[tipoC(t)[0]],s:h?(pr>=5?8:pr>=1?7:pr>=.3?5:4):5,suave:cer||h&&pr<.3,w:h?(pr>=1?8:pr>=.3?4:1):tipoC(t)[1],h})}
     for(const[x,y,z,o,val]of m.suelto){const vb=busco.filter(b=>o.includes(b.i)),h=vb.length>0,varios=vb.length?vb.map(b=>[b.i,0,b.c]):undefined;if(val<minimo&&!h){cuenta.suelto=(cuenta.suelto||0);continue}
-      pon('suelto',{x,y,z,n:vb.length===1?D.objs[vb[0].i]:['Loot suelto','Loose loot'],varios,o,val,c:h?vb[0].c:'#fff',s:h?8:val>230000?5:val>130000?4:3,f:'o',w:h?10:Math.min(8,val/40000),h})}
-    for(const[x,y,z,i,tl,luz]of m.llave){const id=D.objs[i]?.[3],mia=sirve(id);if(soloMias&&!mia)continue;pon('llave',{x,y,z,n:D.objs[i]||'Llave',llave:id,precio:D.objs[i]?.[2],tl,luz,c:'#f2ee8f',s:6,f:'k',hueco:!mia,w:mia?6:1})}
+      const tr=trasDe({x,y,z});pon('suelto',{x,y,z,tras:tr,suave:tr&&!sirve(tr.id),n:vb.length===1?D.objs[vb[0].i]:['Loot suelto','Loose loot'],varios,o,val,c:h?vb[0].c:'#fff',s:h?8:val>230000?5:val>130000?4:3,f:'o',w:h?10:Math.min(8,val/40000),h})}
+    for(const[x,y,z,i,tl,luz]of m.llave){const id=D.objs[i]?.[3],mia=sirve(id);if(soloMias&&!mia)continue;pon('llave',{x,y,z,n:D.objs[i]||'Llave',llave:id,precio:D.objs[i]?.[2],tl,luz,c:'#f2ee8f',s:6,f:'k',hueco:!mia,w:mia?6+valeHab(id):1})}
     for(const j of m.jefe)for(const[x,y,z,r,pc]of j.z){const g=esIA(j)?'ia':esUN(j)?'untar':'jefe';pon(g,{x,y,z,r,pc,n:j.n,jefe:1,jk:j.k,c:{ia:'#ff8f87',untar:'#5cb8ff',jefe:'#ff5347'}[g],s:8,f:'t'})}
     for(const[t,x,y,z]of m.scav)pon('scav:'+t,{x,y,z,n:FIJOS.scav[t][0],c:FIJOS.scav[t][1],s:t==='sniper'?5:3,f:'t'});
     for(const[t,x,y,z,b]of m.pel){const f=FIJOS.pel[t]||FIJOS.pel.hazard,k='pel:'+(FIJOS.pel[t]?t:'hazard');cuenta[k]=(cuenta[k]||0)+1;cuenta.pel=(cuenta.pel||0)+1;if(on.has(k)&&b.length>2)zonas.push({n:f[0],c:f[1],x,z,b:b.map(q=>({x:q[0],z:q[1]})),q:b.map(q=>aMapa({x:q[0],z:q[1]}))})}
@@ -5983,7 +5983,7 @@ function panelCapas(){
 }
 // ---- Llavero ----
 let klId=null;const antesK={},abiertasK=new Set();
-function kDe(id){if(!D)return null;if(klId?.D!==D){klId=new Map(D.kl.map(k=>[k[2],{n:[k[0],k[1]],id:k[2],max:k[3]}]));klId.D=D}return klId.get(id)||null}
+function kDe(id){if(!D)return null;if(klId?.D!==D){klId=new Map(D.kl.map(k=>[k[2],{n:[k[0],k[1]],id:k[2],max:k[3],w:k[4]}]));klId.D=D}return klId.get(id)||null}
 const nomK=id=>nom(kDe(id)?.n)||'Llave';
 const usosT=n=>`${n} ${n===1?'uso':'usos'}`,estadoK=id=>!esMia(id)?'no la tienes':misK()[id]===0?'gastada':misK()[id]==null?'la tienes':`la tienes, ${usosT(misK()[id])}`;
 const pocos=id=>{const v=misK()[id],m=kDe(id)?.max||0;return esMia(id)&&v>0&&m>=5&&v<=Math.ceil(m*.1)};
@@ -6011,7 +6011,7 @@ function filaK(k){
     const en=Object.entries(D.mapas).filter(([,m])=>m.ent?.includes(k.id)).map(([m])=>MAPAS[m].nombre);if(en.length)x.append(parrafo('Para entrar en: '+en.join(', ')+'.'));
     const mi=D.lista.filter(m=>m.o.some(o=>o.k?.some(g=>g.includes(k.id))));if(mi.length)x.append(parrafo('La piden estas misiones: '+mi.map(m=>nom(m.n)+(activas.has(m.id)?' (la llevas)':hechas.has(m.id)?' (hecha)':'')).join(', ')+'.'));
     if(!P.length&&!ex.length&&!en.length&&!mi.length)x.append(parrafo('No tengo datos de lo que abre.'));
-    const p=pxDe(k.id);if(p){x.append(parrafo(`Precio: ${dinero(p.v)}.`),detalle(p))}w.append(x)}
+    if(P.length)x.append(bloqueHab(k.id,1));const p=pxDe(k.id);if(p){x.append(parrafo(`Precio: ${dinero(p.v)}.`),detalle(p))}w.append(x)}
   return w}
 function pintaLlaves(){
   const c=$('klista'),z=$('kaqui'),v=$('kver');$('kaquit').textContent=`Con tus llaves en ${M.nombre}`;v.options[1].textContent='Las de '+M.nombre;c.replaceChildren();z.replaceChildren();if(!D){$('knota').textContent='Espera a que se descarguen los datos.';return}
@@ -6078,10 +6078,13 @@ function leeWiki(w,ms,todo){ // saca de la página las galerías, con el mapa y 
 async function urlsW(F,U){
   for(let i=0;i<F.length;i+=50){const q=await fetch(WAPI+'prop=imageinfo&iiprop=url|size&iiurlwidth=480&titles='+encodeURIComponent(F.slice(i,i+50).map(f=>'File:'+f).join('|'))).then(r=>r.json()),v=new Map();for(const x of[...(q.query.normalized||[]),...(q.query.redirects||[])])v.set(x.from,x.to);const P=new Map(q.query.pages.map(p=>[p.title,p.imageinfo?.[0]]));for(const f of F.slice(i,i+50)){let t='File:'+f;for(let n=0;n<4&&v.has(t);n++)t=v.get(t);const y=P.get(t);if(y)U.set(f,y)}}
   return U}
+async function textosW(T){ // títulos (hasta 50) -> función que da el texto de cada página
+  const j=await fetch(WAPI+'prop=revisions&rvprop=content&rvslots=main&titles='+encodeURIComponent(T.join('|'))).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}),va=new Map();
+  for(const x of[...(j.query.normalized||[]),...(j.query.redirects||[])])va.set(x.from,x.to);const pag=new Map((j.query.pages||[]).map(p=>[p.title,p.revisions?.[0].slots.main.content||'']));
+  return t=>{for(let i=0;i<4&&va.has(t);i++)t=va.get(t);return pag.get(t)||''}}
 async function traeWiki(L){ // L: misiones de D.lista, hasta 50
-  const j=await fetch(WAPI+'prop=revisions&rvprop=content&rvslots=main&titles='+encodeURIComponent(L.map(m=>titW(m.w)).join('|'))).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}),va=new Map();
-  for(const x of[...(j.query.normalized||[]),...(j.query.redirects||[])])va.set(x.from,x.to);const pag=new Map(j.query.pages.map(p=>[p.title,p.revisions?.[0].slots.main.content||''])),fin=t=>{for(let i=0;i<4&&va.has(t);i++)t=va.get(t);return t};
-  const R=L.map(m=>{const ms=[...new Set([...m.m,...m.o.flatMap(o=>o.m)])].filter(k=>k!=='?');return{m,g:leeWiki(pag.get(fin(titW(m.w)))||'',ms)}}),F=[...new Set(R.flatMap(x=>x.g.flatMap(g=>g.f.map(f=>f.a))))],U=new Map();
+  const tx=await textosW(L.map(m=>titW(m.w)));
+  const R=L.map(m=>{const ms=[...new Set([...m.m,...m.o.flatMap(o=>o.m)])].filter(k=>k!=='?');return{m,g:leeWiki(tx(titW(m.w)),ms,m.todo)}}),F=[...new Set(R.flatMap(x=>x.g.flatMap(g=>g.f.map(f=>f.a))))],U=new Map();
   await urlsW(F,U);
   for(const{m,g}of R){const o={t:Date.now(),g:g.map(x=>({m:x.m,cab:x.cab,tx:x.tx,f:x.f.filter(f=>U.has(f.a)).map(f=>{const y=U.get(f.a);return{u:y.thumburl,g:y.url,c:f.c,w:y.width,h:y.height}})})).filter(x=>x.f.length)};wiki.set(m.id,o);bdPon(o,'wiki-'+m.id).catch(()=>{})}}
 function fotosDe(m){ // promesa con las fotos; usa lo guardado durante una semana
@@ -6101,7 +6104,7 @@ const imgW=(f,grande)=>{const i=document.createElement('img');i.referrerPolicy='
 const enlaceW=m=>{const a=document.createElement('a');a.href=WPAG+m.w;a.target='_blank';a.rel='noreferrer';a.textContent='Ver en la wiki';return a};
 function tiraFotos(m,d){
   const c=document.createElement('div');c.className='u-fotos';if(!m.w)return c;c.append(parrafo('Buscando fotos…'));
-  fotosDe(m).then(()=>{const F=ordenaFotos(m,d),b=mejorFoto(m,d);if(!F.length){c.replaceChildren(parrafo('La wiki no tiene fotos de esta misión.'),enlaceW(m));return}
+  fotosDe(m).then(()=>{const F=ordenaFotos(m,d),b=mejorFoto(m,d);if(!F.length){c.replaceChildren(parrafo(m.todo?'La wiki no tiene fotos de esta puerta.':'La wiki no tiene fotos de esta misión.'),enlaceW(m));return}
     const L=[b,...F.filter(f=>f.u!==b.u)],p=document.createElement('button'),s=document.createElement('small'),t=document.createElement('div'),pie=document.createElement('div');p.className='u-fgrande';p.setAttribute('aria-label','Ampliar foto: '+b.c);p.append(imgW(b));p.onclick=()=>visor(m,L,0);s.textContent=b.c;t.className='u-ftira';
     L.slice(1).forEach((f,i)=>{const x=document.createElement('button');x.title=f.c;x.setAttribute('aria-label','Ampliar foto: '+f.c);const y=imgW(f);y.loading='lazy';x.append(y);x.onclick=()=>visor(m,L,i+1);t.append(x)});pie.className='u-fpie';pie.append(`${L.length} ${L.length===1?'foto':'fotos'} · `,enlaceW(m));
     p.firstChild.onerror=()=>c.replaceChildren(parrafo('No he podido cargar las fotos.'),enlaceW(m));c.replaceChildren(p,s,...(L.length>1?[t]:[]),pie)}).catch(()=>c.replaceChildren(parrafo('No he podido conectar con la wiki.'),enlaceW(m)));return c}
@@ -6189,7 +6192,7 @@ function hablar(extra=''){
   const nada=!hayVoz();let t=!$('voz').checked&&!nada?'':'Estás '+donde(yo).replace(/^./,c=>c.toLowerCase()).replace(/ (\d+) m\b/,' $1 metros')+'. '+mirando(yo)+'.';
   if(rutaMsg){t=rutaMsg.trim()+' '+t;rutaMsg=''}
   const mp=$('vozm').checked?puntoCerca():null;
-  if(destino&&($('voz').checked||nada)&&!(mp&&destino.q)){const r=ruta(yo,destino);t+=` ${nom(destino.n)}${destino.parada?', '+destino.txt:''}: ${r.texto==='Has llegado'?'has llegado':metros(r.d)+' metros. '+r.texto}.`}
+  if(destino&&($('voz').checked||nada)&&!(mp&&destino.q)){const r=ruta(yo,destino);t+=` ${nom(destino.n)}${destino.parada?', '+destino.txt:''}: ${r.texto==='Has llegado'?'has llegado':metros(r.d)+' metros. '+r.texto}.`;if(destino.ks?.length&&r.d<60)t+=` Prepara ${destino.ks.map(nomK).join(' y ')}.`}
   if(mp)t+=` Misión ${nom(mp.n)}: ${guia(yo,mp).voz}`;
   if($('vozc').checked){const{pel,loot}=cercanos();const vistos=new Set();
     for(const p of pel.slice(0,2)){const n=(p.jefe?'zona de ':'')+nom(p.n);if(vistos.has(n))continue;vistos.add(n);t+=p.zona&&!p.d?` Cuidado, estás dentro de una zona peligrosa: ${n}.`:p.jefe&&p.d<=p.r?` Cuidado, estás en ${n}.`:` Cuidado, ${n} ${frase(p)}.`}
@@ -6210,18 +6213,69 @@ function recibir(nombre,voz=true){
   cerca();pintar();if(rutaP.length)pintarParadas();if(voz&&hayVoz())hablar();return true;
 }
 
+// ---- Habitaciones con llave (qué hay detrás de cada puerta, según la wiki) ----
+const CAJA_W={'pc block':'pc-block',drawer:'drawer','sports bag':'duffle-bag','sport bag':'duffle-bag','duffle bag':'duffle-bag',jacket:'jacket',toolbox:'toolbox',safe:'safe','terragroup safe':'safe','bank safe':'bank-safe','bank cash register':'bank-cash-register','pmc body':'pmc-body','scav body':'scav-body',medcase:'medcase',medbag:'medbag','medbag smu06':'medbag','wooden crate':'wooden-crate','grenade box':'grenade-box','dead scav':'dead-scav','technical supply crate':'technical-supply-crate','medical supply crate':'medical-supply-crate','wooden ammo box':'wooden-ammo-box','plastic suitcase':'plastic-suitcase','cash register':'cash-register','ration supply crate':'ration-supply-crate'};
+const CAT_W={valuables:'objetos de valor',medical:'medicina','medical supplies':'medicina','medical items':'medicina','injectors and stimulants':'inyectores','energy elements':'baterías',provisions:'comida y bebida',currency:'dinero',roubles:'dinero',weapons:'armas','weapon mods':'piezas de arma','ammo packs':'munición',ammunition:'munición',keys:'llaves',keycards:'tarjetas',containers:'contenedores','armor plates':'placas',barter:'objetos de trueque',others:'otros objetos','other items':'otros objetos',electronics:'electrónica','building materials':'materiales','household materials':'cosas de casa',tools:'herramientas','flammable materials':'combustible','info items':'información',grenades:'granadas',throwables:'granadas',pistols:'pistolas',gear:'equipo',armor:'armaduras',backpacks:'mochilas'};
+const FRASE=[[/^in jackets?$/i,'en chaquetas'],[/^in drawers?$/i,'en cajones'],[/^pockets and bags of scavs$/i,'en los bolsillos y mochilas de los Scavs'],[/^on cultists$/i,'en los sectarios'],[/^(\d+)x weapon (?:locker|rack)s?$/i,'armero ×$1'],[/^"?([^"]+)"? extraction(?: in the underground)?$/i,'la salida $1']];
+const fraseW=x=>{x=x.replace(/\.$/,'');for(const[a,b]of FRASE)if(a.test(x))return[x.replace(a,b).replace(' ×1',''),1];return[x,0]};
+const CUANT={two:2,three:3,four:4,five:5,six:6,multiple:4,several:4,many:4};
+const apartaW=(t,n)=>{const m=t.match(new RegExp('^==\\s*(?:'+n+')\\s*==\\s*$','mi'));if(!m)return'';const x=t.slice(m.index+m[0].length),f=x.search(/^==[^=]/m);return(f<0?x:x.slice(0,f)).replace(/<gallery[\s\S]*?<\/gallery>/g,'').replace(/<!--[\s\S]*?-->/g,'').replace(/^\s*(\{\{.*\}\}|\[\[(?:Category|[a-z]{2}(?:-[a-z]+)?):.*\]\])\s*$/gm,'')};
+function leeHab(t){ // {c:{caja:cuántas}, l: hay loot suelto, o:[objetos], g:[tipos de loot], n: lo que no sé clasificar, ap: dónde sale la llave}
+  const b=apartaW(t,'Behind the Locks?'),h={c:{},l:0,o:[],g:[],n:[],ap:apartaW(t,'Key Locations?').split('\n').map(x=>limW(x.replace(/^[*:#=\s]+|=+$/g,''))).filter(x=>x.length>2).slice(0,6)};if(!b.trim())return h.ap.length?h:null;
+  for(const f of b.split('\n')){if(!/^\s*\*/.test(f))continue;let hay=0;if(/loose/i.test(f))h.l=1;
+    for(const m of f.matchAll(/(?:(\d+)\s*x?|x\s*(\d+)|\b(two|three|four|five|six|multiple|several|many)\b)?[^\[\d]{0,18}\[\[([^\]|]+)[^\]]*\]\](?:s\b)?(?:\s*\(?x?\s*(\d+)\)?)?/gi)){hay=1;
+      const e=m[4].trim(),x=e.toLowerCase(),k=/^weapon box/.test(x)?'weapon-box':CAJA_W[x];if(k){h.c[k]=(h.c[k]||0)+Math.min(8,+(m[1]||m[2]||m[5]||CUANT[(m[3]||'').toLowerCase()]||1));continue}
+      const g=CAT_W[x.replace(/^:?category:/,'').replace(/^(?:loot|medical)#/,'').replace(/_/g,' ')];if(g){if(!h.g.includes(g))h.g.push(g);continue}
+      if(/[:#]/.test(e)||x==='loot'||WMAPA[x])continue;const o=ficW(e);if(!h.o.includes(o)&&!D.lista.some(m=>m.n[1]===o))h.o.push(o)}
+    if(!hay){const x=limW(f.replace(/^[*\s]+/,''));const c=CAT_W[x.toLowerCase()];if(c){if(!h.g.includes(c))h.g.push(c)}else if(x.length>3&&!/^loose loot/i.test(x))h.n.push(x)}}
+  return h}
+async function traeHab(){
+  if(!D||hab||trayendoH)return;trayendoH=true;
+  try{const g=await bdLee('habitaciones').catch(()=>null),pon=h=>{hab=h;cambio()};if(g?.v===1){pon(g.h);if(Date.now()-g.t<7*864e5)return}
+    const L=[...new Set(Object.values(D.mapas).flatMap(m=>m.llave.map(l=>D.objs[l[3]]?.[3])))].map(kDe).filter(k=>k?.w),h={};
+    for(let i=0;i<L.length;i+=50){const T=L.slice(i,i+50),tx=await textosW(T.map(k=>titW(k.w)));for(const k of T){const x=leeHab(tx(titW(k.w)));if(x)h[k.id]=x}}
+    if(Object.keys(h).length){pon(h);bdPon({v:1,t:Date.now(),h},'habitaciones').catch(()=>{})}
+  }catch{}finally{trayendoH=false}}
+const claveC=p=>M.k+'|'+Math.round(p.x)+'|'+Math.round(p.y)+'|'+Math.round(p.z);
+function calcTras(){ // reparte las cajas que la wiki pone tras cada puerta entre las más cercanas de la misma planta
+  if(trasC?.k===M.k&&trasC.D===D&&trasC.h===hab)return;trasC=new Map();Object.assign(trasC,{k:M.k,D,h:hab});const m=datos();if(!m||!hab)return;const G=[],P=[],ya=new Set();
+  for(const[x,y,z,i]of m.llave){const id=D.objs[i]?.[3],h=hab[id];if(!h)continue;let g=G.find(g=>g.id===id&&g.p.some(q=>Math.hypot(q[0]-x,q[2]-z)<15));if(!g)G.push(g={id,h,p:[],q:{...h.c}});g.p.push([x,y,z])}
+  const cerca=(g,x,y,z)=>Math.min(...g.p.map(q=>Math.abs(q[1]-y)<2.6?Math.hypot(q[0]-x,q[2]-z):99));
+  m.cont.forEach(([t,x,y,z],j)=>{for(const g of G)if(g.q[t]){const d=cerca(g,x,y,z);if(d<12)P.push([d,j,g,t])}});
+  for(const[d,j,g,t]of P.sort((a,b)=>a[0]-b[0])){if(ya.has(j)||!g.q[t])continue;g.q[t]--;ya.add(j);const c=m.cont[j];trasC.set(claveC({x:c[1],y:c[2],z:c[3]}),{id:g.id,duda:d>7})}
+  for(const[x,y,z]of m.suelto){let b=null,n=5;for(const g of G)if(g.h.l||g.h.o.length){const d=cerca(g,x,y,z);if(d<n){n=d;b=g}}const k=claveC({x,y,z});if(b&&!trasC.has(k))trasC.set(k,{id:b.id,duda:true,suelto:1})}}
+function trasDe(p){const k=claveC(p),s=sitioK[k];return s===0?null:s?{id:s,tu:1}:trasC?.get(k)||null}
+function puertaCerca(p){let b=null,n=25;for(const[x,y,z,i]of datos()?.llave||[]){const d=Math.hypot(x-p.x,z-p.z);if(Math.abs(y-p.y)<2.6&&d<n){n=d;b=D.objs[i]?.[3]}}return b}
+let valEn=null;function valeHab(id){ // de 0 a 14, según lo que puede salir
+  const h=hab?.[id];if(!h)return 0;if(valEn?.D!==D){valEn=new Map(D.px.map(a=>[limpio(a[1]),a[5]||a[6]||a[12]]));valEn.D=D}
+  let v=h.l?1:0;for(const o of h.o){const x=valEn.get(limpio(o))||0;v+=x>=5e5?3:x>=1e5?2:x>=3e4?1:.3}if(h.g.includes('objetos de valor'))v+=2;if(h.g.includes('tarjetas'))v+=3;return Math.min(14,v)}
+const mW=k=>({id:'llave-'+k.id,w:k.w,m:puertasDe(k.id).map(x=>x[0]),o:[],todo:1});
+function bloqueHab(id,donde){ // lo que hay detrás, con fotos
+  const c=document.createElement('div'),h=hab?.[id],k=kDe(id),li=(t,l)=>{if(!l.length)return;const p=parrafo(l.join(', ')+'.'),b=document.createElement('b');b.textContent=t+': ';b.style.cssText='color:var(--ink,#efeade);font-weight:600';p.prepend(b);c.append(p)};if(!k)return c;
+  if(!h){c.append(parrafo(trayendoH?'Buscando en la wiki qué hay detrás…':'La wiki no dice qué hay detrás.'))}else{
+    li('Detrás hay',Object.entries(h.c).map(([t,q])=>nom(D.tipos[t]||[t,t]).toLowerCase()+(q>1?` ×${q}`:'')));
+    li('Puede salir',h.o.slice(0,14).map(o=>nom(enNom(o).n)).concat(h.o.length>14?[`y ${h.o.length-14} cosas más`]:[]));
+    if(h.g.length)li('Loot suelto',h.g);else if(h.l)c.append(parrafo('También hay loot suelto.'));const dos=(t,l,n)=>{const F=l.map(fraseW);li(t,F.filter(f=>f[1]).map(f=>f[0]));const e=F.filter(f=>!f[1]).map(f=>f[0]).join('. ');if(e)li(n+' (wiki, en inglés)',[e.length>260?e.slice(0,260)+'…':e])};dos('También',h.n,'Nota');
+    if(donde)dos('La llave aparece',h.ap,'La llave aparece')}
+  if(k.w)c.append(tiraFotos(mW(k),['','Behind the Lock']));return c}
+function bloqueTras(p,b){ // en la ficha de una caja: si está tras una puerta, y botones para corregirlo
+  const k=claveC(p),t=trasDe(p),pon=v=>{if(v==null)delete sitioK[k];else sitioK[k]=v;guarda('sitiok',sitioK);cambio();const x=puntos.find(a=>a.x===p.x&&a.z===p.z&&a.y===p.y&&a.k===p.k);x?ficha(x):cerrarFicha()},q=puertaCerca(p),out=[];
+  if(t)out.push(parrafo(`${t.tu?'Has marcado que está':t.duda?'Puede que esté':'Según la wiki, está'} tras una puerta. ${nomK(t.id)}: ${estadoK(t.id)}.`));else if(sitioK[k]===0)out.push(parrafo('Has marcado que se llega sin llave.'));
+  if(t)b.append(boton('Se llega sin llave',()=>pon(0)));if(q&&t?.id!==q||t&&!t.tu)b.append(boton(t&&!t.tu&&t.id===q?'Sí, está tras la puerta':`Está tras: ${nomK(q||t.id)}`,()=>pon(q||t.id)));if(k in sitioK)b.append(boton('Olvidar lo marcado',()=>pon(null)));return out}
+
 // ---- Ruta de loot ----
 function calcularRuta(){
   const fin=destino&&!destino.parada?destino:rutaP.fin;
   if(!yo)return aviso('Haz antes una captura para saber desde dónde sales.');
   if(!fin)return aviso('Elige antes una extracción en "Quiero ir a".');
-  const celdas=new Map();
-  for(const p of puntos){if(!p.w||p.llave&&p.hueco||zonas.some(z=>!borde(p,z.b).d))continue;const k=Math.round(p.x/25)+'|'+Math.round(p.z/25),c=celdas.get(k)||{x:0,z:0,y:0,w:0,l:[]};c.x+=p.x*p.w;c.z+=p.z*p.w;c.y+=(p.y||0)*p.w;c.w+=p.w;c.l.push(p);celdas.set(k,c)}
+  const celdas=new Map(),usar=$('rhab').checked,Q=[...puntos];let fuera=0;
+  if(usar&&!on.has('llave'))for(const[x,y,z,i]of datos()?.llave||[]){const id=D.objs[i]?.[3];if(sirve(id)&&valeHab(id)>1)Q.push({x,y,z,n:D.objs[i],llave:id,w:6+valeHab(id)})}
+  for(const p of Q){if(!p.w||p.llave&&(p.hueco||!usar)||zonas.some(z=>!borde(p,z.b).d))continue;if(p.tras&&!(usar&&sirve(p.tras.id))&&!p.tras.suelto){fuera++;continue}const k=Math.round(p.x/25)+'|'+Math.round(p.z/25),c=celdas.get(k)||{x:0,z:0,y:0,w:0,l:[]};c.x+=p.x*p.w;c.z+=p.z*p.w;c.y+=(p.y||0)*p.w;c.w+=p.w;c.l.push(p);celdas.set(k,c)}
   const C=[...celdas.values()].map(c=>({x:c.x/c.w,z:c.z/c.w,y:c.y/c.w,w:c.w,l:c.l})).filter(c=>lejos(c,yo)>12),R=[yo,fin],largo=r=>r.slice(1).reduce((a,p,i)=>a+lejos(r[i],p),0),tope=Math.max(largo(R)*+$('largo').value,largo(R)+40);
   while(R.length<8){let m=null;const L0=largo(R);for(const c of C)if(!R.includes(c))for(let i=1;i<R.length;i++){const e=lejos(R[i-1],c)+lejos(c,R[i])-lejos(R[i-1],R[i]);if(L0+e<=tope&&(!m||c.w/(e+15)>m.v))m={c,i,v:c.w/(e+15)}}if(!m)break;R.splice(m.i,0,m.c)}
   const P=R.slice(1,-1);if(!P.length){rutaP=[];pintarParadas();return aviso('No hay loot de camino con lo que tienes encendido. Enciende más contenedores o elige un rodeo más largo.')}
-  rutaP=P.map((c,i)=>{const n=new Map();c.l.sort((a,b)=>b.w-a.w).forEach(p=>{const t=nom(p.n);n.set(t,(n.get(t)||0)+1)});return{x:c.x,y:c.y,z:c.z,parada:1,sitios:c.l.map(p=>({x:p.x,z:p.z})),id:'r'+i,f:'ruta',txt:[...n].slice(0,3).map(([t,q])=>q>1?`${t} ×${q}`:t).join(', '),n:`Parada ${i+1}`,num:i+1}});
-  rutaP.fin=fin;cercaMin=1e9;antesR=yo;toque=null;aviso(`Ruta de ${metros(largo(R))} m en línea recta, con ${P.length} paradas. No tiene en cuenta muros.`);elegir(rutaP[0]);
+  rutaP=P.map((c,i)=>{const n=new Map(),ks=[...new Set(c.l.map(p=>p.llave||p.tras&&!p.tras.suelto&&p.tras.id).filter(Boolean))],V=c.l.filter(p=>!p.llave);c.l.sort((a,b)=>b.w-a.w);(V.length?V.sort((a,b)=>b.w-a.w):[{n:['Habitación cerrada','Locked room']}]).forEach(p=>{const t=nom(p.n);n.set(t,(n.get(t)||0)+1)});return{x:c.x,y:c.y,z:c.z,parada:1,ks,sitios:c.l.map(p=>({x:p.x,z:p.z})),id:'r'+i,f:'ruta',txt:[...n].slice(0,3).map(([t,q])=>q>1?`${t} ×${q}`:t).join(', '),n:`Parada ${i+1}`,num:i+1}});
+  rutaP.fin=fin;cercaMin=1e9;antesR=yo;toque=null;aviso(`Ruta de ${metros(largo(R))} m en línea recta, con ${P.length} paradas. No tiene en cuenta muros.${fuera?` He dejado fuera ${fuera} ${fuera===1?'caja que está':'cajas que están'} tras puertas ${usar?'que no puedes abrir':'con llave'}.`:''}`);elegir(rutaP[0]);
 }
 // Cada parada guarda en e: 'h' hecha, 's' pasada de largo, o nada si queda pendiente
 let rutaMsg='',antesR=null,cercaMin=1e9,toque=null;
@@ -6244,7 +6298,7 @@ function pintarParadas(){
   const c=$('paradas');c.replaceChildren();if(!rutaP.length)return;const act=destino?.parada&&!destino.e?destino:null,Q=quedan();
   const t=document.createElement('div');t.className='u-rcab';const m=document.createElement('b');m.textContent=act?`Vas a la ${act.num} de ${rutaP.length}`:Q.length?`Quedan ${Q.length} de ${rutaP.length} paradas`:'Ruta terminada';t.append(m);if(act)t.append(boton('Hecha, siguiente',()=>{marcaParada(act,'h');if(yo&&hayVoz()){rutaMsg=`${act.n} hecha.`+(quedan().length?'':' Ruta terminada.');hablar()}},'u-main'));c.append(t);
   for(const p of rutaP){const d=document.createElement('div'),i=document.createElement('input'),b=document.createElement('button'),n=document.createElement('b'),s=document.createElement('small');d.className='u-parada'+(p.e?' u-ya':'')+(p===act?' u-act':'');i.type='checkbox';i.checked=p.e==='h';i.indeterminate=p.e==='s';i.setAttribute('aria-label',`Parada ${p.num} hecha`);i.onchange=()=>marcaParada(p,i.checked?'h':null);
-    n.textContent=`${p.num}. ${p.txt}`;s.textContent=p.e==='h'?'hecha':p.e==='s'?'pasada':yo?metros(lejos(yo,p))+' m':'';b.append(n,s);b.title='Ir a esta parada';b.onclick=()=>{p.e=null;cercaMin=1e9;elegir(p)};d.append(i,b);c.append(d)}
+    n.textContent=`${p.num}. ${p.txt}`;s.textContent=p.e==='h'?'hecha':p.e==='s'?'pasada':yo?metros(lejos(yo,p))+' m':'';b.append(n,s);for(const id of p.ks||[]){const q=document.createElement('small'),v=misK()[id];q.className=colorK(id);q.style.display='block';q.textContent=`${nomK(id)}${v===1?': último uso':v?`: ${usosT(v)}`:v===0?': gastada':''}`;n.append(q)}b.title='Ir a esta parada';b.onclick=()=>{p.e=null;cercaMin=1e9;elegir(p)};d.append(i,b);c.append(d)}
   const s=parrafo('Se marcan solas al llegar o pasar de largo. Para confirmar sin salir del juego, haz dos capturas seguidas sin moverte.');s.style.margin='8px 0';c.append(s,boton('Quitar la ruta',()=>{const f=rutaP.fin;rutaP=[];elegir(f||null)}))}
 $('ruta').onclick=calcularRuta;
 
@@ -6346,6 +6400,7 @@ function ficha(p){
   if(p.tpl){const d=[...dentro(M.k,p.tpl)].filter(a=>D.objs[a[0]]);if(p.varios)n.push(parrafo('Buscas aquí: '+p.varios.map(([i,q])=>`${nom(D.objs[i])}, ${pct(q)}`).join('; ')+'.'));
     if(d.length){const lis=(t,l)=>{const u=document.createElement('ul');l.forEach(([i,q])=>{const e=document.createElement('li'),a=document.createElement('span'),c=document.createElement('small');a.textContent=nom(D.objs[i]);c.textContent=`${pct(q)} · ${porSlot(D.objs[i][2],D.objs[i][4])}`;e.append(a,c);u.append(e)});n.push(parrafo(t),u)};
       lis('Lo más probable:',[...d].sort((a,b)=>b[1]-a[1]).slice(0,6));lis('Lo más valioso que puede salir:',[...d].sort((a,b)=>D.objs[b[0]][2]-D.objs[a[0]][2]).slice(0,6))}else n.push(parrafo('No tengo la lista de lo que puede salir aquí.'))}
+  if(p.llave)n.push(bloqueHab(p.llave));if(p.tpl||p.o)n.unshift(...bloqueTras(p,b));
   if(p.nota!=null)b.append(boton('Borrar nota',()=>{notas[M.k].splice(p.nota,1);guarda('notas',notas);cerrarFicha();cambio()}));
   b.prepend(boton('Guiarme',()=>{p.sal?(rutaP=[],elegir(p.sal)):guiar(p);cerrarFicha()},'u-main'));abrirFicha(nom(p.n),...n,b);
 }
@@ -6591,7 +6646,7 @@ if(window.MOTOR){
   let visto='';const firma=()=>JSON.stringify({...MOTOR.estado,mirado:0});pintaProg();visto=firma();setInterval(async()=>{try{await MOTOR.mira()}catch{return}if(firma()!==visto){visto=firma();pintaProg()}},5000)}
 
 // ---- Copia de seguridad ----
-const DE_COPIA={idioma:'number',modo:'string',misM:'object',alias:'object',llaves:'object',llavero:'object',notas:'object',capas:'object',minimo:'number',solomias:'boolean',propias:'object',volumen:'number',compra:'object',previo:'object',mapa:'string',voz:'boolean',vozm:'boolean',vozc:'boolean',vozt:'boolean',auto:'boolean',automis:'boolean',regHasta:'string',focoCerrado:'boolean',conuntar:'number'};
+const DE_COPIA={idioma:'number',modo:'string',misM:'object',alias:'object',llaves:'object',llavero:'object',notas:'object',capas:'object',minimo:'number',solomias:'boolean',propias:'object',volumen:'number',compra:'object',previo:'object',mapa:'string',voz:'boolean',vozm:'boolean',vozc:'boolean',vozt:'boolean',auto:'boolean',automis:'boolean',regHasta:'string',focoCerrado:'boolean',conuntar:'number',sitiok:'object',rhab:'boolean'};
 $('guardar').onclick=()=>{const v={};for(const k in DE_COPIA){const x=carga(k,null);if(x!==null)v[k]=x}const f=new Date(),n=`ubicame-copia-${f.getFullYear()}-${String(f.getMonth()+1).padStart(2,'0')}-${String(f.getDate()).padStart(2,'0')}.json`,a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'ubicame',version:1,fecha:f.toISOString(),datos:v},null,1)],{type:'application/json'}));a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);$('copia').textContent=`Copia guardada en tus descargas: ${n}`};
 $('traer').onclick=()=>$('fich').click();
@@ -6706,7 +6761,7 @@ $('buscar').oninput=listar;$('solo').onchange=listar;
 
 // ---- Mapa, idioma, modo y datos ----
 function salidas(){const m=datos();const hayUN=e=>m.ex.some(x=>x.un&&Math.hypot(x.p[0]-e.p[0],x.p[2]-e.p[2])<3);SALIDAS=m&&m.ex.length?m.ex.filter(e=>modo==='pvp-season'?e.un||!/V-Ex/.test(e.n[1])||!hayUN(e):!e.un).map(e=>({id:e.id,n:e.n,f:e.f,pide:e.pide,x:e.p[0],y:e.p[1],z:e.p[2]})).filter(e=>{const[u,v]=aMapa(e),g=15+.1*Math.max(W,H);return entre(u,-g,W+g)&&entre(v,-g,H+g)}):M.salidas}
-function refrescar(){if(!D&&hallado!=null){hallado=null;if(previo?.por==='busca')volverAVer()}salidas();pintaLista();pintaPrecios();pintaBalas();if(destino&&destino.f!=='punto'&&!destino.parada)destino=SALIDAS.find(s=>s.id===destino.id)||SALIDAS.find(s=>lejos(s,destino)<3&&s.f===destino.f)||null;montar();panelCapas();rellenar();listar();preparaFotos();pintaLlaves();cerca();pintarParadas();pintaReq();cartel();pintar()}
+function refrescar(){traeHab();if(!D&&hallado!=null){hallado=null;if(previo?.por==='busca')volverAVer()}salidas();pintaLista();pintaPrecios();pintaBalas();if(destino&&destino.f!=='punto'&&!destino.parada)destino=SALIDAS.find(s=>s.id===destino.id)||SALIDAS.find(s=>lejos(s,destino)<3&&s.f===destino.f)||null;montar();panelCapas();rellenar();listar();preparaFotos();pintaLlaves();cerca();pintarParadas();pintaReq();cartel();pintar()}
 function ponerMapa(k){
   if(!MAPAS[k])k='gz';M=MAPAS[k];({sitios:SITIOS,plantas:PLANTAS}=M);
   {const[a,b,c,d]=M.b,p=gira(a,b,M.rot),q=gira(c,d,M.rot);U0=Math.min(p[0],q[0]);V0=Math.min(p[1],q[1]);W=Math.abs(p[0]-q[0]);H=Math.abs(p[1]-q[1])}
@@ -6724,7 +6779,7 @@ async function cargarDatos(forzar){
   const mio=++turno,m=modo,nm=MODO[m],c=$('datos');c.replaceChildren(`Cargando datos de ${nm}…`);avisoDatos='Cargando misiones…';let fase='descarga';
   const listo=()=>{c.replaceChildren(`Datos de ${nm} del ${new Date(D.t).toLocaleString('es-ES',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}. `,Object.assign(boton('Actualizar',()=>cargarDatos(true)),{style:'padding:3px 8px;font-size:13px'}))};
   const g=await bdLee('datos-'+m).catch(()=>null);if(mio!==turno)return;
-  if(g&&g.v===11){D=g;refrescar();listo();if(!forzar&&Date.now()-g.t<12*36e5)return}
+  if(g&&g.v===12){D=g;refrescar();listo();if(!forzar&&Date.now()-g.t<12*36e5)return}
   if(!g)c.textContent=`Descargando datos de ${nm}. La primera vez tarda un poco más.`;
   try{
     const R=await Promise.all(['maps','maps_es','maps_en','tasks','tasks_es','tasks_en','items','items_es','items_en'].map(p=>fetch(`https://json.tarkov.dev/${m}/${p}`,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('el servidor responde '+r.status);return r.json()})));
@@ -6737,7 +6792,7 @@ async function cargarDatos(forzar){
 }
 const verVol=()=>{$('volumen').value=volumen;$('volt').textContent=volumen+' %'};
 $('volumen').oninput=e=>{volumen=+e.target.value;verVol()};$('volumen').onchange=()=>{guarda('volumen',volumen);decir('Así de alto te hablo')};
-for(const i of['borrar','paqui','solo']){$(i).checked=carga(i,false);$(i).addEventListener('change',e=>{if(i!=='borrar')guarda(i,e.target.checked)})}
+for(const i of['borrar','paqui','solo','rhab']){$(i).checked=carga(i,i==='rhab');$(i).addEventListener('change',e=>{if(i!=='borrar')guarda(i,e.target.checked)})}
 for(const i of['porden','borden','kver','largo']){const v=carga(i,null),e=$(i);if([...e.options].some(o=>o.value===v))e.value=v;e.addEventListener('change',()=>guarda(i,e.value))}
 for(const i of['voz','vozm','vozc','vozt','auto','automis']){$(i).checked=carga(i,true);$(i).addEventListener('change',e=>guarda(i,e.target.checked))}
 verVol();marca('idioma',idioma);marca('modo',modo);ponerMapa(carga('mapa','gz'));hoja(carga('hoja','raid'));reloj();inicio();
