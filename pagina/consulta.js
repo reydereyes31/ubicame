@@ -85,7 +85,7 @@ document.querySelectorAll('.u-lateral').forEach(b=>b.onclick=()=>{const v=!docum
 
 // Buscador para todo
 let palI=0,palL=[],ultB=carga('ultb',[]);
-const SECC={raid:'Raid',mapa:'Mapa',llaves:'Llaves',misiones:'Misiones',balas:'Balas',armaduras:'Armaduras',precios:'Precios',jefes:'Jefes',medicina:'Medicina',guardar:'No vender',refugio:'Refugio',trueques:'Trueques',vendedores:'Vendedores',personaje:'Personaje',ajustes:'Ajustes'};
+const SECC={raid:'Raid',mapa:'Mapa',llaves:'Llaves',misiones:'Misiones',equipo:'Equipo',balas:'Balas',armaduras:'Armaduras',precios:'Precios',jefes:'Jefes',medicina:'Medicina',guardar:'No vender',refugio:'Refugio',trueques:'Trueques',vendedores:'Vendedores',personaje:'Personaje',ajustes:'Ajustes'};
 function verPrecio(p){hoja('precios');$('paqui').checked=false;$('pbusca').value=nom(p.n);pintaPrecios();const t=nom(p.n),b=[...$('plista').querySelectorAll('.u-px>button')].find(b=>b.querySelector('b').firstChild.data===t);b?.click()}
 function buscaTodo(q){ // grupos [título, [{t, s, a, fn, v}]]; v más bajo, mejor
   const w=limpio(q).split(/\s+/).filter(Boolean),todo_=w.join(' ');if(!w.length)return[];const nota=(...T)=>{let m=99;for(const t0 of T){if(!t0)continue;const t=limpio(t0);if(!w.every(x=>t.includes(x)))continue;m=Math.min(m,t===todo_?0:t.startsWith(todo_)?1:w.every(x=>new RegExp('(^|[^a-z0-9])'+x.replace(/[^a-z0-9]/g,'\\$&')).test(t))?2:3)}return m};
