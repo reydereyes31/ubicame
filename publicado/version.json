@@ -1,0 +1,11 @@
+{
+ "motor": 1,
+ "motorSha": "c65654c33dd109240bb258e8d3537ecb8093857236e717689376779cb245278e",
+ "pagina": 1,
+ "paginaSha": "1488160fad91eba619604e7413f6c4ff6b5f4cc628e0efc20cc5f14e987053ba",
+ "minMotor": 1,
+ "novedades": [
+  "Primera versión del programa para Windows",
+  "Encuentra solo las carpetas y se actualiza sola"
+ ]
+}

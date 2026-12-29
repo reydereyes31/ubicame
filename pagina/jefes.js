@@ -1,0 +1,32 @@
+// Consejos sobre cada jefe, escritos a partir de lo que cuenta la Escape from Tarkov Wiki. Clave: nombre normalizado de tarkov.dev
+const CONSEJO={
+reshala:'Se queda atrás y deja que peleen sus guardias, que son agresivos y tiran granadas. Él no lleva armadura. Se le reconoce por el jersey marrón; sus guardias van de azul. Las granadas van bien cuando están juntos, y no saquees hasta acabar con todos.',
+'reshala-guard':'Muy agresivos: en vez de cubrirse, van a por ti. Llevan granadas de fragmentación y aturdidoras, y suelen moverse pegados a Reshala.',
+killa:'Va solo, avanza en zigzag de cobertura en cobertura y te fríe con ráfagas, humo y granadas. Te persigue muy lejos. Sin munición que atraviese su chaleco, dispárale a las piernas.',
+'vengeful-killa':'Pelea como Killa: te cubre de balas mientras se acerca de cobertura en cobertura para rematarte.',
+tagilla:'Corre a por ti con el mazo y está activo desde el principio de la raid. Si no puede alcanzarte, saca el arma de fuego. Con munición buena, a la cabeza; con munición floja, al estómago, que no lo cubre la armadura.',
+'shadow-of-tagilla':'Va a por ti con el hacha; de lejos usa el arma de fuego. Con munición buena, a la cabeza; con floja, al estómago, que no lo cubre la armadura.',
+shturman:'Pelea de lejos en el aserradero con dos guardias, y alguno puede flanquearte. No llevan casco: búscalos primero y dispara a la cabeza. En las distancias cortas está incómodo.',
+'shturman-guard':'Mantienen la distancia junto a Shturman, aunque alguno puede intentar flanquearte. No suelen llevar casco: apunta a la cabeza.',
+glukhar:'Va con muchos guardias y todos son muy certeros. Evita campo abierto y ventanas; mejor pasillos y salas cerradas. Aguanta mucho en el pecho, así que dispara a la cabeza. Se le distingue por la camiseta negra.',
+sanitar:'Se retira a curarse en mitad de la pelea, así que no le des tiempo. Sus guardias van bien protegidos y todos tiran granadas. Va dejando medicinas por el suelo.',
+'sanitar-guard':'Bien protegidos, con curas y granadas. Uno suele ir pegado a Sanitar y el otro explora cerca. Remátalos antes de que se curen.',
+knight:'Es el jefe de los Goons. Él y Big Pipe van corriendo a por ti en cuanto te ven, mientras Birdeye espera atrás. Funciona encerrarse en una sala y dispararles cuando abran la puerta.',
+'big-pipe':'Se lanza a por ti junto a Knight y lleva lanzagranadas, así que no te quedes quieto detrás de la misma cobertura.',
+birdeye:'Es el francotirador de los Goons. Se queda atrás hasta que caen Knight y Big Pipe, y luego se acerca con pasos muy silenciosos. No te relajes al matar a los otros dos.',
+zryachiy:'Vigila la isla del faro. Él y sus guardias disparan si pisas el puente o les das, con mucha puntería. Sus guardias reaparecen hasta 3 veces mientras él siga vivo: mátalo primero.',
+kaban:'Defiende LexOs con francotiradores en los tejados, ametralladoras fijas y minas en las entradas. La wiki recomienda entrar por el norte, junto a Chek 15. Las granadas echan a los guardias de las ametralladoras.',
+'kaban-guard':'Patrullan el recinto de LexOs y manejan las ametralladoras fijas. Las granadas y las aturdidoras los sacan de ahí.',
+'kaban-guard-sniper':'Se mueven por los tejados de LexOs, y si uno te ve, los demás acuden rápido.',
+kollontay:'Si saca la porra y estás cerca, tu arma se encasquilla. No le dejes acercarse y ten siempre una salida. Suele ir con guardias en la academia o en el centro comercial Klimov.',
+partisan:'Va solo y en silencio, pone trampas con cable y te sigue por todo el mapa. Mira dónde pisas y no corras detrás de él: suele llevarte a sus trampas.',
+'cultist-priest':'Huye a cubrirse si te acercas mientras queden guerreros vivos. Los suyos esperan tumbados en la oscuridad.',
+'cultist-warrior':'Esperan tumbados en grupos de 3 a 5, con el cuchillo en la mano, que puede estar envenenado. Te apuñalan y vuelven a las sombras para dispararte. Lleva linterna o visión nocturna y dispara de lejos.',
+rogue:'Patrullan en grupos y disparan en automático con muchísima puntería. No llevan visera: apunta a la cara. No te asomes dos veces por el mismo sitio.',
+raider:'Van en grupos de 2 a 4, flanquean y te acorralan. Pueden llevar armadura de clase 5 o 6, pero muchas veces van sin casco y nunca con visera. No te asomes dos veces por el mismo sitio.',
+povodyr:'Se mueve en silencio por la zona de camarotes mientras sus hombres pelean con cuidado desde cobertura.',
+'povodyr-follower':'Pelean con cuidado, siempre desde cobertura.',
+'santa-claus':'No es hostil si no le disparas. Acércate y te dejará un regalo en el suelo.',
+};
+// Página de la wiki y apartado de equipo de cada uno
+const PAG_J={raider:['Scav Raiders','Equipment'],rogue:['Rogues','Equipment'],'cultist-priest':['Cultists','Priest Equipment'],'cultist-warrior':['Cultists','Warrior Equipment'],'reshala-guard':['Reshala','Follower Equipment'],'shturman-guard':['Shturman','Follower Equipment'],'sanitar-guard':['Sanitar','Follower Equipment'],'glukhar-guard-assault':['Glukhar','Follower Equipment'],'glukhar-guard-security':['Glukhar','Follower Equipment'],'glukhar-guard-scout':['Glukhar','Follower Equipment'],'kaban-guard':['Kaban','Guard Equipment'],'kaban-guard-sniper':['Kaban','Sniper Equipment'],gus:['Kaban','Gus Equipment'],basmach:['Kaban','Basmach Equipment'],'kollontay-guard-assault':['Kollontay','Follower Equipment'],'kollontay-guard-security':['Kollontay','Follower Equipment'],'povodyr-follower':['Povodyr','Follower Equipment'],'povodyr-follower-phantom':['Povodyr','Follower Equipment'],'black-div':['Black Division','Equipment'],'black-division':['Black Division','Equipment'],af:['RUAF','Equipment'],'the-wedge-labs':['The Wedge','Equipment'],'the-wedge-labs-guard':['The Wedge','Follower Equipment']};
