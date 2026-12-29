@@ -1,13 +1,12 @@
 {
  "motor": 1,
  "motorSha": "684a5bbbc617d4dec79077fa0f5b7bdf829aa00494f27d112466b037f3c8a010",
- "pagina": 9,
- "paginaSha": "d7bd040f063e4fb584a00848d7157529aa018c5aeea58c0a03a7e81a25c721b3",
+ "pagina": 10,
+ "paginaSha": "0c08e72aec40b1b29cde4a49e0d9d2c2a45dfdf9c26291ebe7c46fa97a9701b1",
  "minMotor": 1,
  "novedades": [
-  "Elige la forma, el color y el tamaño de cada cosa del mapa: pulsa su símbolo",
-  "Tu lista de la compra sale con estrellas y lo demás se apaga",
-  "Filtro por probabilidad y los mejores sitios de tu lista",
-  "Vistas rápidas: solo llaves, solo misiones, solo mi lista… y guarda las tuyas"
+  "Las misiones se despliegan: ya no se quitan con un clic",
+  "Botones de completada, abandonar y más información, con lo que te da cada una",
+  "Todo se puede deshacer, también vaciar la lista de la compra"
  ]
 }
