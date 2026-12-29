@@ -1,11 +1,12 @@
 {
  "motor": 1,
  "motorSha": "684a5bbbc617d4dec79077fa0f5b7bdf829aa00494f27d112466b037f3c8a010",
- "pagina": 2,
- "paginaSha": "2752251eece75575bd5ba33bca497114bc3096290c0cf8874f855b0a12082b7e",
+ "pagina": 3,
+ "paginaSha": "8dc86b40c64d823d44e2e08b632d907b97e30d01ddbb56fa1fdd3933df412615",
  "minMotor": 1,
  "novedades": [
-  "Ya se guardan todos los ajustes al cerrar, también el de borrar las capturas",
-  "También recuerda el orden de los precios, las balas y las llaves"
+  "La lista de la compra ya es una capa más del mapa: todos los ticks funcionan siempre",
+  "Marca qué objetos ver y pulsa Conseguido cuando los tengas",
+  "Buscar un objeto ya no bloquea el resto del mapa"
  ]
 }

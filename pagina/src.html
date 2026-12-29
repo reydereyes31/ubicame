@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="ubicame-pagina" content="2"><title>Ubícame</title>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="ubicame-pagina" content="3"><title>Ubícame</title>
 <style>
 :root{--bg:#121615;--panel:#1a201e;--line:#323b38;--tx:#efeade;--dim:#a3aca6;--me:#ffd23f;--ex:#7fe08f;--q:#ff9ecb;--tr:#8fc7ff}
 *{box-sizing:border-box}
@@ -88,6 +88,7 @@ small,.u-dim{color:var(--dim);font-size:14px}
 @media(max-width:760px){.u-jcols{grid-template-columns:1fr}#u-jefe>header{flex-direction:column}.u-jwiki section>div:not(.u-ftira){columns:1}}
 .u-rcab{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:14px 0 8px}#u-paradas .u-rcab button{width:auto;flex:none;border:0;border-radius:6px;padding:9px 14px;background:var(--me);color:#191500;font-weight:600}.u-parada{display:flex;gap:10px;align-items:center;border-top:1px solid var(--line)}.u-parada button{border-top:0!important;flex:1;min-width:0}.u-parada button b{flex:1;min-width:0;font-weight:400}.u-parada input{margin:0 0 0 2px}.u-parada.u-act button b{font-weight:600;color:var(--me)}.u-parada.u-ya button b{color:var(--dim);text-decoration:line-through}
 #u-nove{margin:0 0 10px;padding-left:20px;font-size:15px}
+.u-li{border-top:1px solid var(--line);padding:9px 0}.u-li label{display:flex;gap:9px;align-items:flex-start;cursor:pointer}.u-li label input{margin-top:3px}.u-li b{font-weight:400;min-width:0}.u-li b small{display:block}.u-li .u-punto{margin-top:6px}.u-lif{display:flex;gap:6px;margin:7px 0 0 27px}.u-lif button{padding:4px 9px;font-size:14px}.u-lif .u-con{margin-right:auto}.u-yab{width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:10px 2px;margin-top:10px;color:var(--dim)}.u-item.u-ya button{padding:4px 9px;font-size:14px}.u-aviso2{background:#25241a;border:1px solid #5a5226;border-radius:8px;padding:10px 12px;margin-bottom:8px}
 .u-si{color:#a9ecb6!important}.u-no{color:#ffab91!important}.u-poca{color:var(--me)!important}.u-kf{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-top:1px solid var(--line);font-size:15px}.u-kf:first-child{border:0}.u-kf b{font-weight:400;min-width:0}.u-kf span{flex:none;max-width:55%;text-align:right}.u-kd{padding:6px 0 0 27px;font-size:14px}.u-kd .u-fila{margin:8px 0}.u-kd .u-fila button{padding:6px 9px;font-size:14px}
 .u-chips .u-kno{background:#3d211b;border-color:#7a4335;color:#ffc4b3}button:disabled{opacity:.45;cursor:default}
 .u-px{border-top:1px solid var(--line)}.u-px>button{display:flex;width:100%;gap:12px;align-items:center;text-align:left;background:none;border:0;border-radius:0;padding:9px 2px}.u-px>button:hover{background:#232b28}.u-px>button b{font-weight:400;flex:1;min-width:0}.u-px>button span{display:flex;flex-direction:column;align-items:flex-end;white-space:nowrap;font-variant-numeric:tabular-nums}.u-px strong{font-weight:600;color:var(--me)}
@@ -131,7 +132,7 @@ footer{padding:14px 20px;font-size:12px;color:var(--dim)}footer a{color:inherit}
 </div>
 <div data-hoja="mapa" role="tabpanel" hidden>
 <section><h2>Buscar un objeto</h2><input type="search" id="u-objeto" placeholder="Tarjeta gráfica, bitcoin…" aria-label="Buscar un objeto"><div id="u-halla" class="u-filas"></div></section>
-<section><h2>Lista de la compra</h2><div class="u-fila"><button id="u-verl" class="u-main">Ver en el mapa</button><button id="u-vac">Vaciar</button></div><label class="u-op"><input type="checkbox" id="u-autoc"><span>Incluir lo que piden mis misiones</span></label><div id="u-compra" style="margin-top:10px"></div></section>
+<section><h2>Lista de la compra</h2><p class="u-dim" style="margin:0 0 8px">Marca lo que quieras ver en el mapa.</p><div id="u-compra"></div><label class="u-op"><input type="checkbox" id="u-autoc"><span>Incluir lo que piden mis misiones</span></label></section>
 <section><h2>Qué se ve en el mapa</h2><div class="u-fila" style="margin-bottom:8px"><button id="u-on">Encender todo</button><button id="u-off">Apagar todo</button></div><div id="u-grupos"></div></section>
 </div>
 <div data-hoja="precios" role="tabpanel" hidden>
@@ -269,8 +270,16 @@ function dentro(k,tpl){ // objeto -> % de que salga al menos uno al abrirlo
   r.D=D;memo.set(id,r);return r}
 const pct=v=>(v<.01?'menos de 0,01':v.toLocaleString('es-ES',{maximumFractionDigits:v>=10?0:v>=1?1:2}))+' %';
 // Lista de la compra, una por modo. m: añadidos a mano {id, q}; ya: conseguidos; auto: incluir lo que piden las misiones
-let compra=carga('compra',{}),viendo=false;
+let compra=carga('compra',{});
+// Ver solo lo que buscas apaga de verdad los demás ticks y recuerda cómo estaban: {on, no, por: 'lista'|'busca', base}
+let previo=carga('previo',null);
+const ocultos=()=>cesta().no??=[],enMapaL=id=>!ocultos().includes(id);
+function ponCapa(ks,si){for(const k of ks)si?on.add(k):on.delete(k);if(previo){const a=new Set(previo.on);for(const k of ks)si?a.add(k):a.delete(k);previo.on=[...a]}cambio()}
+function verItem(ids,si){const f=l=>si?l.filter(x=>!ids.includes(x)):[...new Set([...l,...ids])];cesta().no=f(ocultos());if(previo)previo.no=f(previo.no);cambio()}
+function soloVer(por){if(!previo)previo={on:[...on],no:[...ocultos()],por};else if(previo.por!==por){previo.base=previo.por;previo.por=por}if(!previo.base)on=new Set([...on].filter(k=>k.startsWith('ex:')||k==='zonas'));if(por==='busca')cesta().no=lista().map(e=>e.id)}
+function volverAVer(){if(!previo)return;if(previo.por==='busca'&&previo.base==='lista'){cesta().no=previo.no;previo.por='lista';delete previo.base;return}on=new Set(previo.on);cesta().no=previo.no;previo=null}
 const cesta=()=>compra[modo]??={m:[],ya:[],auto:true},guardaC=()=>guarda('compra',compra);
+if(previo?.por==='busca')volverAVer(); // la búsqueda no se guarda, así que al abrir vuelve todo a su sitio
 const PAL=['#ffd23f','#5cd6ff','#ff7fb5','#8ee36b','#ffa14a','#b99bff','#ff6b5e','#4fe0c0','#f4f4f4','#c9a26b'];
 function lista(){ // [{i, id, q, fir, de, c, ya}]
   if(!D)return[];const c=cesta(),r=new Map(),n=new Map(D.objs.map((o,i)=>[o[3],i]));
@@ -281,30 +290,35 @@ function lista(){ // [{i, id, q, fir, de, c, ya}]
 let puntos=[],zonas=[],cuenta={};
 const esUN=j=>/untar/i.test(j.k),esIA=j=>j.k==='bear'||j.k==='usec';
 function montar(){ // reúne todo lo que existe en el mapa y marca lo encendido
-  puntos=[];zonas=[];cuenta={};const m=datos(),busco=viendo?lista().filter(x=>!x.ya):[],foco=viendo||hallado!=null;
-  const pon=(k,o)=>{cuenta[k]=(cuenta[k]||0)+1;const g=k.split(':')[0];if(g!==k)cuenta[g]=(cuenta[g]||0)+1;const oc=foco&&!o.h&&!o.sal;if(on.has(k)||o.fijo||o.h){if(oc&&!o.jefe)return;[o.u,o.v]=aMapa(o);o.k=k;o.oc=oc;puntos.push(o)}};
+  puntos=[];zonas=[];cuenta={};const m=datos(),busco=lista().filter(x=>!x.ya&&enMapaL(x.id));if(hallado!=null&&!busco.some(b=>b.i===hallado))busco.push({i:hallado,c:'#ff9a3d'});
+  const pon=(k,o)=>{cuenta[k]=(cuenta[k]||0)+1;const g=k.split(':')[0];if(g!==k)cuenta[g]=(cuenta[g]||0)+1;if(on.has(k)||o.fijo||o.h){[o.u,o.v]=aMapa(o);o.k=k;puntos.push(o)}if(o.h)cuenta.lista=(cuenta.lista||0)+1};
   for(const s of SITIOS)cuenta.zonas=(cuenta.zonas||0)+1;
   if(m){
-    for(const[t,x,y,z,tpl]of m.cont){let pr=hallado!=null?dentro(M.k,tpl).get(hallado)||0:0,col='#ff9a3d',varios;if(busco.length){const d=dentro(M.k,tpl);varios=busco.map(b=>[b.i,d.get(b.i)||0,b.c]).filter(a=>a[1]).sort((a,b)=>b[1]-a[1]);if(varios.length){pr=varios[0][1];col=varios[0][2]}else varios=undefined}const h=pr>0;pon('cont:'+t,{x,y,z,n:D.tipos[t]||t,tipo:t,tpl,pr,varios,c:h?col:COL[tipoC(t)[0]],s:h?(pr>=5?8:pr>=1?7:pr>=.3?5:4):5,suave:h&&pr<.3,w:h?(pr>=1?8:pr>=.3?4:1):tipoC(t)[1],h})}
-    for(const[x,y,z,o,val]of m.suelto){const vb=busco.filter(b=>o.includes(b.i)),h=hallado!=null&&o.includes(hallado)||vb.length>0,varios=vb.length?vb.map(b=>[b.i,0,b.c]):undefined;if(val<minimo&&!h){cuenta.suelto=(cuenta.suelto||0);continue}
-      pon('suelto',{x,y,z,n:h&&!vb.length?D.objs[hallado]:vb.length===1?D.objs[vb[0].i]:['Loot suelto','Loose loot'],varios,o,val,c:vb.length?vb[0].c:h?'#ffd23f':'#fff',s:h?8:val>230000?5:val>130000?4:3,f:'o',w:h?10:Math.min(8,val/40000),h})}
+    for(const[t,x,y,z,tpl]of m.cont){let pr=0,col,varios;if(busco.length){const d=dentro(M.k,tpl);varios=busco.map(b=>[b.i,d.get(b.i)||0,b.c]).filter(a=>a[1]).sort((a,b)=>b[1]-a[1]);if(varios.length){pr=varios[0][1];col=varios[0][2]}else varios=undefined}const h=pr>0;pon('cont:'+t,{x,y,z,n:D.tipos[t]||t,tipo:t,tpl,pr,varios,c:h?col:COL[tipoC(t)[0]],s:h?(pr>=5?8:pr>=1?7:pr>=.3?5:4):5,suave:h&&pr<.3,w:h?(pr>=1?8:pr>=.3?4:1):tipoC(t)[1],h})}
+    for(const[x,y,z,o,val]of m.suelto){const vb=busco.filter(b=>o.includes(b.i)),h=vb.length>0,varios=vb.length?vb.map(b=>[b.i,0,b.c]):undefined;if(val<minimo&&!h){cuenta.suelto=(cuenta.suelto||0);continue}
+      pon('suelto',{x,y,z,n:vb.length===1?D.objs[vb[0].i]:['Loot suelto','Loose loot'],varios,o,val,c:h?vb[0].c:'#fff',s:h?8:val>230000?5:val>130000?4:3,f:'o',w:h?10:Math.min(8,val/40000),h})}
     for(const[x,y,z,i,tl,luz]of m.llave){const id=D.objs[i]?.[3],mia=sirve(id);if(soloMias&&!mia)continue;pon('llave',{x,y,z,n:D.objs[i]||'Llave',llave:id,precio:D.objs[i]?.[2],tl,luz,c:'#f2ee8f',s:6,f:'k',hueco:!mia,w:mia?6:1})}
     for(const j of m.jefe)for(const[x,y,z,r,pc]of j.z){const g=esIA(j)?'ia':esUN(j)?'untar':'jefe';pon(g,{x,y,z,r,pc,n:j.n,jefe:1,jk:j.k,c:{ia:'#ff8f87',untar:'#5cb8ff',jefe:'#ff5347'}[g],s:8,f:'t'})}
     for(const[t,x,y,z]of m.scav)pon('scav:'+t,{x,y,z,n:FIJOS.scav[t][0],c:FIJOS.scav[t][1],s:t==='sniper'?5:3,f:'t'});
-    for(const[t,x,y,z,b]of m.pel){const f=FIJOS.pel[t]||FIJOS.pel.hazard,k='pel:'+(FIJOS.pel[t]?t:'hazard');cuenta[k]=(cuenta[k]||0)+1;cuenta.pel=(cuenta.pel||0)+1;if(on.has(k)&&b.length>2)zonas.push({oc:foco,n:f[0],c:f[1],x,z,b:b.map(q=>({x:q[0],z:q[1]})),q:b.map(q=>aMapa({x:q[0],z:q[1]}))})}
+    for(const[t,x,y,z,b]of m.pel){const f=FIJOS.pel[t]||FIJOS.pel.hazard,k='pel:'+(FIJOS.pel[t]?t:'hazard');cuenta[k]=(cuenta[k]||0)+1;cuenta.pel=(cuenta.pel||0)+1;if(on.has(k)&&b.length>2)zonas.push({n:f[0],c:f[1],x,z,b:b.map(q=>({x:q[0],z:q[1]})),q:b.map(q=>aMapa({x:q[0],z:q[1]}))})}
     for(const[t,x,y,z]of m.otro)pon('otro:'+t,{x,y,z,n:FIJOS.otro[t][0],c:FIJOS.otro[t][1],s:5,f:'d'});
     for(const q of m.mis)if(activas.has(q.id))for(const p of puntosMis(q))pon('mis',{...p,c:'#ff9ecb',s:8,f:'d'});
   }
   for(const q of propias)if(q.p&&q.p.k===M.k)pon('mis',{x:q.p.x,z:q.p.z,n:q.n,c:'#ff9ecb',s:8,f:'d'});
   for(const s of SALIDAS)pon('ex:'+s.f,{x:s.x,y:s.y,z:s.z,n:s.n,sal:s,c:FIJOS.ex[s.f][1],s:7,fijo:destino?.id===s.id});
   (notas[M.k]||[]).forEach((o,i)=>pon('nota',{x:o.x,y:o.y,z:o.z,n:o.t,nota:i,c:'#ffd23f',s:7,f:'n'}));
+  puntos.sort((a,b)=>(a.h?1:0)-(b.h?1:0)); // lo que buscas, encima de todo
 }
 const subsDe=g=>g==='cont'?Object.keys(D?.tipos||{}).filter(t=>cuenta['cont:'+t]).sort((a,b)=>tipoC(b)[1]-tipoC(a)[1]).map(t=>['cont:'+t,nom(D.tipos[t]),COL[tipoC(t)[0]]]):FIJOS[g]?Object.entries(FIJOS[g]).map(([k,v])=>[g+':'+k,...v]):[];
 const abiertos=new Set();
 function panelCapas(){
   const c=$('grupos');c.replaceChildren();
   const fila=(k,n,col,ks)=>{const l=document.createElement('label'),i=document.createElement('input'),p=document.createElement('span'),b=document.createElement('b'),s=document.createElement('small');i.type='checkbox';i.dataset.capa=k;const h=ks.filter(x=>on.has(x)).length;i.checked=h>0&&h===ks.length;i.indeterminate=h>0&&h<ks.length;
-    i.onchange=()=>{ks.forEach(x=>i.checked?on.add(x):on.delete(x));cambio()};p.className='u-punto';p.style.background=col;b.textContent=n;s.textContent=cuenta[k]||0;l.append(i,p,b,s);return l};
+    i.onchange=()=>ponCapa(ks,i.checked);p.className='u-punto';p.style.background=col;b.textContent=n;s.textContent=cuenta[k]||0;l.append(i,p,b,s);return l};
+  if(previo){const d=document.createElement('div');d.className='u-aviso2';d.append(parrafo(previo.por==='busca'?`He apagado lo demás para que veas solo ${hallado!=null&&D?nom(D.objs[hallado]):'lo que buscas'}. Enciende lo que quieras.`:'He apagado lo demás para que veas solo tu lista. Enciende lo que quieras.'),boton('Volver a ver lo demás',()=>{volverAVer();cambio()}));c.append(d)}
+  const suelta=(n,col,num,marca,medio,f)=>{const l=fila('',n,col,[]),i=l.querySelector('input'),d=document.createElement('div'),h=document.createElement('div');i.checked=marca;i.indeterminate=medio;i.onchange=()=>f(i.checked);l.querySelector('small').textContent=num;d.className='u-gr';h.append(l);d.append(h);c.append(d)};
+  if(hallado!=null&&D){const q=puntos.filter(p=>p.varios?.some(a=>a[0]===hallado)).length;suelta('Buscando: '+nom(D.objs[hallado]),'#ff9a3d',q,true,false,()=>{$('objeto').value='';enfocar(null)})}
+  const li=lista().filter(e=>!e.ya),ve=li.filter(e=>enMapaL(e.id));if(li.length)suelta('Mi lista de la compra',ve[0]?.c||li[0].c,puntos.filter(p=>p.varios?.some(a=>ve.some(e=>e.i===a[0]))).length,ve.length===li.length,ve.length>0&&ve.length<li.length,v=>verItem(li.map(e=>e.id),v));
   for(const[g,n,col]of GRUPOS){
     const subs=subsDe(g),d=document.createElement('div'),h=document.createElement('div');d.className='u-gr';h.append(fila(g,n,col,subs.length?subs.map(s=>s[0]):[g]));d.append(h);
     if(subs.length||g==='suelto'||g==='llave'||g==='jefe'){
@@ -332,7 +346,7 @@ const llaveEx=s=>s&&s.f!=='scav'&&s.f!=='tránsito'?LLAVE_EX[M.k]?.[nomEn(s)]:nu
 const gruposK=m=>{const v=new Map();for(const o of m.o)if(!o.m?.length||o.m.includes(M.k)||m.t===3)for(const g of o.k||[])v.set(g.join(),g);return[...v.values()]};
 const mejorK=g=>g.find(sirve)||g[0],grupoT=g=>g.some(sirve)?nomK(mejorK(g)):g.map(nomK).join(' o ');
 const puertasDe=id=>{const i=D.objs.findIndex(o=>o[3]===id);return i<0?[]:Object.entries(D.mapas).map(([k,m])=>[k,m.llave.filter(l=>l[3]===i)]).filter(a=>a[1].length)};
-function verPuerta(id,k){if(M.k!==k)ponerMapa(k);on.add('llave');if(soloMias&&!sirve(id)){soloMias=false;guarda('solomias',false)}if(viendo||hallado!=null){viendo=false;hallado=null;$('objeto').value='';buscarObjeto();cartel()}cambio();const p=puntos.find(p=>p.llave===id);if(!p)return;$('seguir').setAttribute('aria-pressed','false');const t=tam();vista.w=Math.min(vista.w,Math.max(W,H*t.w/t.h)*.5);vista.x=p.u-vista.w/2;vista.y=p.v-vista.w*t.h/t.w/2;ficha(p);pintar()}
+function verPuerta(id,k){if(M.k!==k)ponerMapa(k);on.add('llave');if(soloMias&&!sirve(id)){soloMias=false;guarda('solomias',false)}if(hallado!=null){hallado=null;$('objeto').value='';buscarObjeto();volverAVer();on.add('llave')}cambio();const p=puntos.find(p=>p.llave===id);if(!p)return;$('seguir').setAttribute('aria-pressed','false');const t=tam();vista.w=Math.min(vista.w,Math.max(W,H*t.w/t.h)*.5);vista.x=p.u-vista.w/2;vista.y=p.v-vista.w*t.h/t.w/2;ficha(p);pintar()}
 function contador(id,donde){const w=document.createElement('span'),i=document.createElement('input'),v=misK()[id],k=kDe(id);w.className='u-usos';i.type='number';i.min=0;i.max=999;i.value=v??'';i.placeholder='?';i.setAttribute('aria-label','Usos que quedan: '+nomK(id));i.onchange=()=>ponUsos(id,i.value===''?null:+i.value);
   const b=(t,d,a)=>{const x=boton(t,()=>{masUsos(id,d);document.querySelector(`[data-uso="${donde+d+id}"]`)?.focus()});x.dataset.uso=donde+d+id;x.setAttribute('aria-label',a+': '+nomK(id));return x};const me=b('−',-1,'Un uso menos');me.disabled=v===0;w.append(me,i,b('+',1,'Un uso más'));return w}
 function filaK(k){
@@ -366,9 +380,9 @@ function pintaLlaves(){
   l.sort((a,b)=>(q.length?esMia(b.id)-esMia(a.id):0)||nom(a.n).localeCompare(nom(b.n),'es',{numeric:true}));for(const k of l)c.append(filaK(k));
   if(!l.length&&(q.length||v.value!=='mias'))c.append(parrafo(q.length?'No encuentro esa llave.':v.value==='mis'?'Tus misiones no piden ninguna llave.':'Este mapa no tiene llaves.'))}
 $('kbusca').oninput=()=>pintaLlaves();$('kver').onchange=()=>{$('kbusca').value='';pintaLlaves()};
-function cambio(){guarda('capas',[...on]);montar();panelCapas();cerca();pintaLista();if(viendo)cartel();pintaLlaves();pintar()}
+function cambio(){guarda('capas',[...on]);guarda('previo',previo);guardaC();montar();panelCapas();cerca();pintaLista();cartel();pintaLlaves();pintar()}
 const todas=()=>GRUPOS.flatMap(([g])=>{const s=subsDe(g).map(x=>x[0]);return s.length?s:[g]});
-$('on').onclick=()=>{todas().forEach(k=>on.add(k));cambio()};$('off').onclick=()=>{on.clear();cambio()};
+$('on').onclick=()=>{previo=null;todas().forEach(k=>on.add(k));cesta().no=[];cambio()};$('off').onclick=()=>{previo=null;hallado=null;$('objeto').value='';buscarObjeto();on.clear();cesta().no=lista().map(e=>e.id);cambio()};
 
 // ---- Guía al punto exacto de una misión ----
 const puntosMis=m=>m.o.flatMap(o=>(o.p||[]).map(p=>({x:p[0],y:p[1],z:p[2],n:m.n,q:m.id,sub:o.d,zo:p[5]?{a:p[3],b:p[4],l:p[5].map(q=>({x:q[0],z:q[1]}))}:null})));
@@ -602,13 +616,13 @@ function verCapa(c){
 function pintarPuntos(t,k){
   const r=Math.min(2,devicePixelRatio||1);if(lienzo.width!==Math.round(t.w*r)||lienzo.height!==Math.round(t.h*r)){lienzo.width=Math.round(t.w*r);lienzo.height=Math.round(t.h*r)}
   cx.setTransform(r,0,0,r,0,0);cx.clearRect(0,0,t.w,t.h);const X=u=>(u-vista.x)/k,Y=v=>(v-vista.y)/k;
-  for(const z of zonas){if(z.oc)continue;cx.beginPath();z.q.forEach((p,i)=>cx[i?'lineTo':'moveTo'](X(p[0]),Y(p[1])));cx.closePath();cx.globalAlpha=.16;cx.fillStyle=z.c;cx.fill();cx.globalAlpha=.8;cx.strokeStyle=z.c;cx.lineWidth=1;cx.setLineDash([5,4]);cx.stroke();cx.setLineDash([])}
+  for(const z of zonas){cx.beginPath();z.q.forEach((p,i)=>cx[i?'lineTo':'moveTo'](X(p[0]),Y(p[1])));cx.closePath();cx.globalAlpha=.16;cx.fillStyle=z.c;cx.fill();cx.globalAlpha=.8;cx.strokeStyle=z.c;cx.lineWidth=1;cx.setLineDash([5,4]);cx.stroke();cx.setLineDash([])}
   const e=Math.max(.75,Math.min(1.25,.55/k**.5));
-  for(const p of puntos)if(p.jefe&&!p.oc){cx.beginPath();cx.arc(X(p.u),Y(p.v),p.r/k,0,7);cx.globalAlpha=.1;cx.fillStyle=p.c;cx.fill();cx.globalAlpha=.5;cx.strokeStyle=p.c;cx.lineWidth=1;cx.stroke()}
-  for(const p of puntos){if(p.oc)continue;const x=X(p.u),y=Y(p.v);if(x<-20||y<-20||x>t.w+20||y>t.h+20)continue;
+  for(const p of puntos)if(p.jefe){cx.beginPath();cx.arc(X(p.u),Y(p.v),p.r/k,0,7);cx.globalAlpha=.1;cx.fillStyle=p.c;cx.fill();cx.globalAlpha=.5;cx.strokeStyle=p.c;cx.lineWidth=1;cx.stroke()}
+  for(const p of puntos){const x=X(p.u),y=Y(p.v);if(x<-20||y<-20||x>t.w+20||y>t.h+20)continue;
     const s=p.s*e;cx.globalAlpha=yo&&p.y!=null&&Math.abs(p.y-yo.y)>3.5&&!p.sal&&!p.jefe&&p.nota==null?.4:p.suave?.6:1;cx.beginPath();
     if(p.f==='o')cx.arc(x,y,s,0,7);else if(p.f==='d'){cx.moveTo(x,y-s);cx.lineTo(x+s,y);cx.lineTo(x,y+s);cx.lineTo(x-s,y)}else if(p.f==='t'){cx.moveTo(x,y-s);cx.lineTo(x+s,y+s*.8);cx.lineTo(x-s,y+s*.8)}else if(p.f==='k'){cx.arc(x,y-s*.35,s*.6,2.2,.95+6.28);cx.lineTo(x+s*.6,y+s);cx.lineTo(x-s*.6,y+s)}else if(p.f==='n'){cx.moveTo(x,y);cx.lineTo(x-s,y-s*1.2);cx.arc(x,y-s*1.4,s,Math.PI,0);cx.lineTo(x,y)}else cx.rect(x-s,y-s,2*s,2*s);
-    cx.closePath();cx.lineWidth=p.hueco?4:2.5;cx.strokeStyle='#0d1110';cx.stroke();if(p.hueco){cx.lineWidth=1.8;cx.strokeStyle=p.c;cx.stroke()}else{cx.fillStyle=p.c;cx.fill()}
+    cx.closePath();cx.lineWidth=p.hueco?4:p.h&&!p.suave?7:2.5;cx.strokeStyle='#0d1110';cx.stroke();if(p.h&&!p.suave){cx.lineWidth=4;cx.strokeStyle='#fff';cx.stroke()}if(p.hueco){cx.lineWidth=1.8;cx.strokeStyle=p.c;cx.stroke()}else{cx.fillStyle=p.c;cx.fill()}
     if(p.h&&p.o){cx.globalAlpha=.9;cx.beginPath();cx.arc(x,y,s+6,0,7);cx.lineWidth=2.5;cx.strokeStyle=p.varios?.[1]?.[2]||p.c;cx.stroke()}}
   cx.globalAlpha=1;
 }
@@ -618,7 +632,7 @@ function pintar(){
   const cajas=[],cabe=(u,v,n,dy=0)=>{const an=n.length*3.8*k,al=8*k;v+=dy*k;if(cajas.some(c=>Math.abs(c[0]-u)<c[2]+an&&Math.abs(c[1]-v)<2*al))return false;cajas.push([u,v,an]);return true};
   if(destino){const[u,v]=aMapa(destino);cabe(u,v,nom(destino.n),22);rotulo(u,v,k,nom(destino.n),'#fff',22,13)}
   const y=yo?yo.y:M.suelo;if(on.has('zonas'))for(const s of SITIOS)if(k<2.6&&seVe(s,y)){const[u,v]=aMapa(s);if(cabe(u,v,sitioN(s)))rotulo(u,v,k,sitioN(s),'#efeade')}
-  if(k<.9)for(const p of puntos)if(!p.oc&&(p.sal||p.nota!=null||p.jefe||p.k==='mis')&&p.sal?.id!==(destino?.id??0)){const n=nom(p.n)+(p.jefe?` ${p.pc} %`:'');if(cabe(p.u,p.v,n,22))rotulo(p.u,p.v,k,n,p.c,22,12)}
+  if(k<.9)for(const p of puntos)if((p.sal||p.nota!=null||p.jefe||p.k==='mis')&&p.sal?.id!==(destino?.id??0)){const n=nom(p.n)+(p.jefe?` ${p.pc} %`:'');if(cabe(p.u,p.v,n,22))rotulo(p.u,p.v,k,n,p.c,22,12)}
   if(rutaP.length){const L=[yo,...quedan(),rutaP.fin].filter(Boolean).map(aMapa);el('polyline',{points:L.join(' '),fill:'none',stroke:'#ffad5c','stroke-width':3*k,opacity:.85});for(const p of rutaP){const[u,v]=aMapa(p),g=el('g',{transform:`translate(${u} ${v}) scale(${k})`});el('circle',{r:p.e?9:11,fill:p.e?'#56635e':'#ffad5c',stroke:p===destino?'#fff':'#0d1110','stroke-width':2},null,g);el('text',{y:4.5,'text-anchor':'middle','font-size':p.e?11:13,'font-weight':700,fill:p.e?'#efeade':'#111'},p.e==='h'?'✓':p.num,g)}}
   if(rastro.length>1)el('polyline',{points:rastro.map(aMapa).join(' '),fill:'none',stroke:'var(--me)','stroke-width':2.5*k,'stroke-dasharray':`${6*k} ${5*k}`,opacity:.75});
   if(yo){
@@ -655,12 +669,12 @@ $('destino').onchange=e=>{const s=e.target;if(s.selectedOptions[0].dataset.extra
 function guiar(p){rutaP=[];elegir({id:'g'+p.x+p.z,n:p.n,x:p.x,y:p.y,z:p.z,f:'punto',q:p.q,sub:p.sub,zo:p.zo});if(p.q)hoja('raid');if(yo&&hayVoz())hablar()}
 
 // ---- Ratón encima y fichas ----
-function bajo(e){const t=tam(),k=vista.w/t.w,x=e.clientX-t.l,y=e.clientY-t.t;return puntos.filter(p=>!p.oc).map(p=>({p,d:Math.hypot((p.u-vista.x)/k-x,(p.v-vista.y)/k-(p.f==='n'?10:0)-y)})).filter(a=>a.d<11).sort((a,b)=>a.d-b.d).map(a=>a.p)}
+function bajo(e){const t=tam(),k=vista.w/t.w,x=e.clientX-t.l,y=e.clientY-t.t;return puntos.map(p=>({p,d:Math.hypot((p.u-vista.x)/k-x,(p.v-vista.y)/k-(p.f==='n'?10:0)-y)})).filter(a=>a.d<11).sort((a,b)=>a.d-b.d).map(a=>a.p)}
 const linea=p=>nom(p.n)+(p.sal&&requisitos(p.sal)?': '+requisitos(p.sal).l.join(', ')+(llaveEx(p.sal)?` · ${estadoK(llaveEx(p.sal))}`:''):p.varios?(p.varios.length>1||p.tpl?`: ${p.varios.map(([i,q])=>nom(D.objs[i])+(q?' '+pct(q):'')).join(', ')}`:''):p.pr?`: ${pct(p.pr)} de que salga`:p.jefe?`: ${p.pc} % de salir aquí`:p.sub?': '+nom(p.sub):p.val?` (media ${dinero(p.val)})`:p.llave?` · ${estadoK(p.llave)}`:'');
 function encima(e){
   const h=$('hover');if(arr?.movido||e.target!==svg&&!svg.contains(e.target)){h.style.display='none';return}
   const v=new Map();for(const p of bajo(e)){const l=linea(p);v.has(l)?v.get(l).q++:v.set(l,{q:1,p})}
-  if(!v.size){const t=tam(),k=vista.w/t.w,q=aJuego(vista.x+(e.clientX-t.l)*k,vista.y+(e.clientY-t.t)*k);for(const z of zonas)if(!z.oc&&!borde(q,z.b).d)v.set(z.n,{q:1,p:{}})}
+  if(!v.size){const t=tam(),k=vista.w/t.w,q=aJuego(vista.x+(e.clientX-t.l)*k,vista.y+(e.clientY-t.t)*k);for(const z of zonas)if(!borde(q,z.b).d)v.set(z.n,{q:1,p:{}})}
   svg.style.cursor=v.size&&!simula&&!anota?'pointer':'';if(!v.size){h.style.display='none';return}
   h.replaceChildren(...[...v].slice(0,6).map(([l,{q,p}])=>{const d=document.createElement('div');d.textContent=l+(q>1?` ×${q}`:'');if(p.o){const s=document.createElement('small');s.textContent=p.o.slice(0,3).map(i=>nom(D.objs[i])).join(', ')+(p.o.length>3?'…':'');d.append(document.createElement('br'),s)}return d}));
   {const j=[...v.values()].map(a=>a.p).find(p=>p.jk&&D.jf[p.jk]);if(j){const r=resumenJefe(j.jk,true);r.classList.add('u-jh');h.append(r)}}
@@ -678,7 +692,7 @@ function ficha(p){
   if(p.sal){const q=requisitos(p.sal);if(q)n.push(parrafo(q.l.join(' · ')+(q.d?'. '+q.d:'')));const kx=llaveEx(p.sal);if(kx)n.push(parrafo(`${nomK(kx)}: ${estadoK(kx)}.`))}
   if(p.llave){n.push(parrafo(`${p.tl==='trunk'?'Maletero':'Puerta'}. La llave vale unos ${dinero(p.precio)}.${p.luz?' Necesita corriente.':''}`));n.push(parrafo(estadoK(p.llave).replace(/^./,c=>c.toUpperCase())+'.'));if(sirve(p.llave)&&kDe(p.llave)?.max)b.append(boton('Restar un uso',()=>{masUsos(p.llave,-1);const x=puntos.find(a=>a.llave===p.llave&&a.x===p.x&&a.z===p.z);x?ficha(x):cerrarFicha()}));b.append(boton(esMia(p.llave)?'Ya no la tengo':'Tengo esta llave',()=>{tengo(p.llave,!esMia(p.llave));cerrarFicha()}))}
   if(p.o){n.push(parrafo(`Aquí puede salir uno de estos ${p.o.length}, de más a menos valor:`));const u=document.createElement('ul');p.o.slice(0,12).forEach(i=>{const l=document.createElement('li'),a=document.createElement('span'),c=document.createElement('small');a.textContent=nom(D.objs[i]);c.textContent=porSlot(D.objs[i][2],D.objs[i][4]);l.append(a,c);u.append(l)});n.push(u)}
-  if(p.tpl){const d=[...dentro(M.k,p.tpl)].filter(a=>D.objs[a[0]]);if(p.varios)n.push(parrafo('De tu lista: '+p.varios.map(([i,q])=>`${nom(D.objs[i])} ${pct(q)}`).join(', ')+'.'));else if(p.pr)n.push(parrafo(`${pct(p.pr)} de que salga ${nom(D.objs[hallado])}.`));
+  if(p.tpl){const d=[...dentro(M.k,p.tpl)].filter(a=>D.objs[a[0]]);if(p.varios)n.push(parrafo('Buscas aquí: '+p.varios.map(([i,q])=>`${nom(D.objs[i])}, ${pct(q)}`).join('; ')+'.'));
     if(d.length){const lis=(t,l)=>{const u=document.createElement('ul');l.forEach(([i,q])=>{const e=document.createElement('li'),a=document.createElement('span'),c=document.createElement('small');a.textContent=nom(D.objs[i]);c.textContent=`${pct(q)} · ${porSlot(D.objs[i][2],D.objs[i][4])}`;e.append(a,c);u.append(e)});n.push(parrafo(t),u)};
       lis('Lo más probable:',[...d].sort((a,b)=>b[1]-a[1]).slice(0,6));lis('Lo más valioso que puede salir:',[...d].sort((a,b)=>D.objs[b[0]][2]-D.objs[a[0]][2]).slice(0,6))}else n.push(parrafo('No tengo la lista de lo que puede salir aquí.'))}
   if(p.nota!=null)b.append(boton('Borrar nota',()=>{notas[M.k].splice(p.nota,1);guarda('notas',notas);cerrarFicha();cambio()}));
@@ -926,7 +940,7 @@ if(window.MOTOR){
   let visto='';const firma=()=>JSON.stringify({...MOTOR.estado,mirado:0});pintaProg();visto=firma();setInterval(async()=>{try{await MOTOR.mira()}catch{return}if(firma()!==visto){visto=firma();pintaProg()}},5000)}
 
 // ---- Copia de seguridad ----
-const DE_COPIA={idioma:'number',modo:'string',misM:'object',alias:'object',llaves:'object',llavero:'object',notas:'object',capas:'object',minimo:'number',solomias:'boolean',propias:'object',volumen:'number',compra:'object',mapa:'string',voz:'boolean',vozm:'boolean',vozc:'boolean',vozt:'boolean',auto:'boolean',automis:'boolean',regHasta:'string',focoCerrado:'boolean',conuntar:'number'};
+const DE_COPIA={idioma:'number',modo:'string',misM:'object',alias:'object',llaves:'object',llavero:'object',notas:'object',capas:'object',minimo:'number',solomias:'boolean',propias:'object',volumen:'number',compra:'object',previo:'object',mapa:'string',voz:'boolean',vozm:'boolean',vozc:'boolean',vozt:'boolean',auto:'boolean',automis:'boolean',regHasta:'string',focoCerrado:'boolean',conuntar:'number'};
 $('guardar').onclick=()=>{const v={};for(const k in DE_COPIA){const x=carga(k,null);if(x!==null)v[k]=x}const f=new Date(),n=`ubicame-copia-${f.getFullYear()}-${String(f.getMonth()+1).padStart(2,'0')}-${String(f.getDate()).padStart(2,'0')}.json`,a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'ubicame',version:1,fecha:f.toISOString(),datos:v},null,1)],{type:'application/json'}));a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);$('copia').textContent=`Copia guardada en tus descargas: ${n}`};
 $('traer').onclick=()=>$('fich').click();
@@ -944,43 +958,40 @@ function buscarObjeto(){
   // cada palabra puede ir en español o en inglés, y vale en singular ("graphic card")
   const v=D.objs.map((o,i)=>[o,i]).filter(([o])=>{const t=limpio(o[0]+' '+o[1]);return b.every(p=>t.includes(p))}).sort((a,z)=>nom(a[0]).length-nom(z[0]).length).slice(0,10);
   if(!v.length){c.textContent='No encuentro ese objeto entre lo que puede salir en los mapas. ';if(precios($('objeto').value).length)c.append(boton('Ver su precio',()=>{$('pbusca').value=$('objeto').value;hoja('precios');pintaPrecios()}));return}
-  for(const[o,i]of v){const x=document.createElement('button'),n=document.createElement('b'),s=document.createElement('small');n.textContent=nom(o);s.textContent=(o[2]?porSlot(o[2],o[4]):'sin precio')+(hallado===i?' · quitar':'');n.append(document.createElement('br'),s);x.append(n);const esta=cesta().m.some(e=>e.id===o[3]),mas=boton(esta?'En la lista':'+ Lista',()=>{const c=cesta();if(!c.m.some(e=>e.id===o[3]))c.m.push({id:o[3],q:1});c.ya=c.ya.filter(y=>y!==o[3]);guardaC();pintaLista();buscarObjeto();if(viendo){montar();cartel();pintar()}},'u-mas');mas.disabled=esta;mas.setAttribute('aria-label','Añadir a la lista: '+nom(o));x.setAttribute('aria-pressed',hallado===i);x.onclick=()=>enfocar(hallado===i?null:i);const w=document.createElement('div'),pf=pxDe(o[3]);w.className='u-res';w.append(x,mas);c.append(w);if(pf){const f=abre(()=>detalle(pf,true),'Precio de '+nom(o));w.append(f.b);c.append(f.d)}}
+  for(const[o,i]of v){const x=document.createElement('button'),n=document.createElement('b'),s=document.createElement('small');n.textContent=nom(o);s.textContent=(o[2]?porSlot(o[2],o[4]):'sin precio')+(hallado===i?' · quitar':'');n.append(document.createElement('br'),s);x.append(n);const esta=cesta().m.some(e=>e.id===o[3]),mas=boton(esta?'En la lista':'+ Lista',()=>{const c=cesta();if(!c.m.some(e=>e.id===o[3]))c.m.push({id:o[3],q:1});c.ya=c.ya.filter(y=>y!==o[3]);trasLista();buscarObjeto()},'u-mas');mas.disabled=esta;mas.setAttribute('aria-label','Añadir a la lista: '+nom(o));x.setAttribute('aria-pressed',hallado===i);x.onclick=()=>enfocar(hallado===i?null:i);const w=document.createElement('div'),pf=pxDe(o[3]);w.className='u-res';w.append(x,mas);c.append(w);if(pf){const f=abre(()=>detalle(pf,true),'Precio de '+nom(o));w.append(f.b);c.append(f.d)}}
 }
-function enfocar(i){hallado=i;if(i!=null&&viendo){viendo=false;pintaLista()}cerrarFicha();buscarObjeto();montar();panelCapas();cerca();cartel();if(i!=null){$('seguir').setAttribute('aria-pressed','false');todo()}else pintar()}
+function enfocar(i){if(i!=null){if(hallado==null)soloVer('busca')}else if(previo?.por==='busca')volverAVer();hallado=i;cerrarFicha();buscarObjeto();cambio();if(i!=null){$('seguir').setAttribute('aria-pressed','false');todo()}else pintar()}
 function plegable(f,titulo,cuerpo){const h=document.createElement('strong'),c=document.createElement('button'),fl=document.createElement('span'),cerrado=carga('focoCerrado',false);h.textContent=titulo;c.className='u-focot';fl.textContent='▾';fl.setAttribute('aria-hidden','true');c.setAttribute('aria-expanded',!cerrado);c.title=cerrado?'Mostrar detalles':'Ocultar detalles';c.append(h,fl);
   c.onclick=()=>{guarda('focoCerrado',!carga('focoCerrado',false));cartel();$('foco').querySelector('.u-focot').focus()};f.classList.toggle('u-plegado',cerrado);f.replaceChildren(c,...(cerrado?[]:cuerpo))}
-function cartelLista(){
-  const l=lista().filter(x=>!x.ya),p=document.createElement('p'),u=document.createElement('ul'),d=document.createElement('div');d.className='u-fila';p.textContent=`Dónde pueden salir en ${M.nombre}. Círculo: suelto. Cuadro: en un contenedor.`;
-  const S=l.map(x=>[x,sitiosDe(x.i)]);for(const[x,q]of S){const a=q.find(y=>y.k===M.k),e=document.createElement('li'),pt=document.createElement('span'),b=document.createElement('b'),t=document.createElement('small');pt.className='u-punto';pt.style.background=x.c;b.textContent=nom(D.objs[x.i]);t.textContent=a?`${a.s+a.c} ${a.s+a.c===1?'sitio':'sitios'}`:'aquí no sale';e.append(pt,b,t);u.append(e)}
-  const tot={};for(const[,q]of S){const mx=Math.max(...q.map(y=>y.v),1e-9);for(const y of q)tot[y.k]=(tot[y.k]||0)+y.v/mx}
-  const mej=Object.entries(tot).filter(a=>a[0]!==M.k).sort((a,b)=>b[1]-a[1]).slice(0,3);if(mej.length){const e=document.createElement('small');e.textContent='Mejores mapas para tu lista:';d.append(e)}
-  for(const[k]of mej)d.append(boton(MAPAS[k].nombre,()=>ponerMapa(k)));d.append(boton('Quitar del mapa',()=>verLista(false),'u-main'));plegable($('foco'),`Lista de la compra (${l.length})`,[p,u,d])}
 function cartel(){
-  const f=$('foco');f.hidden=!viendo&&hallado==null||!D;if(f.hidden)return;
-  if(viendo){cartelLista();return}
+  const f=$('foco');f.hidden=hallado==null||!D;if(f.hidden)return;
   const o=D.objs[hallado],l=sitiosDe(hallado),aqui=l.find(a=>a.k===M.k),h=document.createElement('strong'),p=document.createElement('p'),u=document.createElement('ul'),d=document.createElement('div');d.className='u-fila';h.textContent=nom(o);
   p.textContent=aqui?`Dónde puede salir en ${M.nombre}. Cuanto más grande el cuadro, más probable.`:`No puede salir en ${M.nombre}.`+(l.length?' Sí en estos mapas:':'');
   const fila=(col,redondo,t,v)=>{const e=document.createElement('li'),q=document.createElement('span'),a=document.createElement('b'),c=document.createElement('small');q.className='u-punto';q.style.background=col;if(redondo)q.style.borderRadius='50%';a.textContent=t;c.textContent=v;e.append(q,a,c);u.append(e)};
-  if(aqui){if(aqui.s)fila('#ffd23f',1,`Suelto, ${aqui.s} ${aqui.s===1?'sitio':'sitios'}`,'sin porcentaje');
-    const g=new Map();for(const q of puntos)if(q.pr){const x=g.get(q.tipo)||{n:0,p:0,t:q.n};x.n++;x.p+=q.pr;g.set(q.tipo,x)}
+  if(aqui){if(aqui.s)fila('#ff9a3d',1,`Suelto, ${aqui.s} ${aqui.s===1?'sitio':'sitios'}`,'sin porcentaje');
+    const g=new Map();for(const q of puntos){const v=q.tpl&&q.varios?.find(a=>a[0]===hallado)?.[1];if(v){const x=g.get(q.tipo)||{n:0,p:0,t:q.n};x.n++;x.p+=v;g.set(q.tipo,x)}}
     const G=[...g.values()].map(x=>({...x,p:x.p/x.n})).sort((a,b)=>b.p-a.p);G.slice(0,5).forEach(x=>fila('#ff9a3d',0,`${nom(x.t)}, ${x.n}`,pct(x.p)+(x.n>1?' c/u':'')));if(G.length>5)fila('transparent',0,`y ${G.length-5} tipos más`,'')}
   else if(!CAJAS.m[M.k]&&D.mapas[M.k]?.cont.length)p.textContent+=' No tengo el contenido de sus contenedores.';
   const otros=l.filter(a=>a.k!==M.k).slice(0,4);if(otros.length&&aqui){const e=document.createElement('small');e.textContent='Mejores mapas para buscarlo:';d.append(e)}
   for(const q of otros)d.append(boton(MAPAS[q.k].nombre,()=>ponerMapa(q.k)));
   d.append(boton('Quitar búsqueda',()=>{$('objeto').value='';enfocar(null)},'u-main'));plegable(f,nom(o),[p,u,d]);
 }
-function verLista(v){viendo=v;if(v)hallado=null;cerrarFicha();buscarObjeto();montar();panelCapas();cerca();pintaLista();cartel();if(v){$('seguir').setAttribute('aria-pressed','false');todo()}else pintar()}
-const trasLista=()=>{guardaC();pintaLista();if(viendo){montar();cerca();cartel();pintar()}};
+const trasLista=()=>cambio();
+let verYa=false;
 function pintaLista(){
-  const c=$('compra'),l=lista(),k=cesta();c.replaceChildren();$('autoc').checked=k.auto;$('verl').textContent=viendo?'Quitar del mapa':'Ver en el mapa';$('verl').className=viendo?'':'u-main';$('verl').disabled=!viendo&&!l.some(x=>!x.ya);
-  if(!l.length)c.append(parrafo(D?'Está vacía. Busca un objeto arriba y pulsa "+ Lista", o marca misiones que pidan objetos.':'Espera a que se descarguen los datos.'));
-  for(const e of[...l].sort((a,b)=>a.ya-b.ya)){const d=document.createElement('div'),la=document.createElement('label'),i=document.createElement('input'),p=document.createElement('span'),t=document.createElement('b'),s=document.createElement('small');d.className='u-item'+(e.ya?' u-ya':'');i.type='checkbox';i.checked=e.ya;i.setAttribute('aria-label','Ya lo tengo: '+nom(D.objs[e.i]));i.onchange=()=>{k.ya=i.checked?[...k.ya,e.id]:k.ya.filter(y=>y!==e.id);trasLista()};
-    p.className='u-punto';p.style.background=e.c;t.textContent=nom(D.objs[e.i])+(e.q>1?` ×${e.q}`:'');s.textContent=[e.fir?'encontrado en raid':'',e.de.map(nom).join(', ')].filter(Boolean).join(' · ');if(s.textContent)t.append(document.createElement('br'),s);la.append(i,p,t);d.append(la);
-    if(e.mano){const g=document.createElement('span');g.className='u-cant';const m=k.m.find(x=>x.id===e.id),cam=n=>{m.q=Math.max(1,(m.q||1)+n);trasLista()};g.append(boton('−',()=>cam(-1)),boton('+',()=>cam(1)),boton('✕',()=>{k.m=k.m.filter(x=>x.id!==e.id);trasLista();buscarObjeto()}));['Uno menos','Uno más','Quitar de la lista'].forEach((x,j)=>g.children[j].setAttribute('aria-label',x));d.append(g)}
-    c.append(d)}
+  const c=$('compra'),l=lista(),k=cesta();c.replaceChildren();$('autoc').checked=k.auto;const pend=l.filter(e=>!e.ya),ya=l.filter(e=>e.ya);
+  if(!l.length)c.append(parrafo(D?'Está vacía. Busca un objeto arriba o en Precios y pulsa "+ Lista", o marca misiones que pidan objetos.':'Espera a que se descarguen los datos.'));
+  const S=pend.map(e=>[e,sitiosDe(e.i)]);
+  for(const[e,q]of S){const a=q.find(y=>y.k===M.k),d=document.createElement('div'),la=document.createElement('label'),i=document.createElement('input'),p=document.createElement('span'),t=document.createElement('b'),s=document.createElement('small'),f=document.createElement('div');d.className='u-li';i.type='checkbox';i.checked=enMapaL(e.id);i.setAttribute('aria-label','Ver en el mapa: '+nom(D.objs[e.i]));i.title='Verlo en el mapa';i.onchange=()=>verItem([e.id],i.checked);
+    p.className='u-punto';p.style.background=e.c;t.textContent=nom(D.objs[e.i])+(e.q>1?` ×${e.q}`:'');s.textContent=[a?`${a.s+a.c} ${a.s+a.c===1?'sitio':'sitios'} en ${M.nombre}`:`en ${M.nombre} no sale`,e.fir?'encontrado en raid':'',e.de.length?'para '+e.de.map(nom).join(', '):''].filter(Boolean).join(' · ');t.append(s);la.append(i,p,t);
+    const con=boton('✓ Conseguido',()=>{k.ya=[...k.ya,e.id];trasLista()},'u-con');con.setAttribute('aria-label','Conseguido: '+nom(D.objs[e.i]));f.className='u-lif';f.append(con);
+    if(e.mano){const m=k.m.find(x=>x.id===e.id),cam=n=>{m.q=Math.max(1,(m.q||1)+n);trasLista()},B=[boton('−',()=>cam(-1)),boton('+',()=>cam(1)),boton('Quitar',()=>{k.m=k.m.filter(x=>x.id!==e.id);trasLista();buscarObjeto()})];B[0].disabled=e.q<2;['Uno menos','Uno más','Quitar de la lista'].forEach((x,j)=>B[j].setAttribute('aria-label',x));f.append(...B)}
+    d.append(la,f);c.append(d)}
+  if(pend.length){const solo=previo?.por==='lista',f=document.createElement('div');f.className='u-fila';f.style.marginTop='10px';f.append(solo?boton('Volver a ver lo demás',()=>{volverAVer();cambio()}):boton('Ver solo mi lista',()=>{if(hallado!=null){$('objeto').value='';enfocar(null)}if(!pend.some(e=>enMapaL(e.id)))k.no=[];soloVer('lista');$('seguir').setAttribute('aria-pressed','false');cambio();todo()}),boton('Vaciar',()=>{k.m=[];k.ya=[];trasLista();buscarObjeto()}));c.append(f);
+    const tot={};for(const[,q]of S){const mx=Math.max(...q.map(y=>y.v),1e-9);for(const y of q)tot[y.k]=(tot[y.k]||0)+y.v/mx}const mej=Object.entries(tot).filter(a=>a[0]!==M.k).sort((a,b)=>b[1]-a[1]).slice(0,3);if(mej.length){const g=document.createElement('div'),t=document.createElement('small');g.className='u-fila';g.style.marginTop='10px';t.textContent='Otros mapas buenos para tu lista:';t.style.flexBasis='100%';g.append(t,...mej.map(([k])=>boton(MAPAS[k].nombre,()=>ponerMapa(k))));c.append(g)}}
+  if(ya.length){const b=boton(`Conseguidos (${ya.length}) ${verYa?'▴':'▾'}`,()=>{verYa=!verYa;pintaLista()},'u-yab');b.setAttribute('aria-expanded',verYa);c.append(b);if(verYa)for(const e of ya){const d=document.createElement('div'),t=document.createElement('b');d.className='u-item u-ya';t.style.flex=1;t.textContent=nom(D.objs[e.i]);const v=boton('Buscar otra vez',()=>{k.ya=k.ya.filter(y=>y!==e.id);trasLista()});v.setAttribute('aria-label','Buscar otra vez: '+t.textContent);d.append(t,v);c.append(d)}}
   const v=(D?.lista||[]).filter(m=>activas.has(m.id)&&m.o.some(o=>o.it<0));if(k.auto&&v.length)c.append(parrafo(`${v.map(m=>nom(m.n)).join(', ')}: vale cualquiera de muchos objetos, así que no los pongo aquí.`))}
-$('verl').onclick=()=>verLista(!viendo);$('autoc').onchange=e=>{cesta().auto=e.target.checked;trasLista()};
-$('vac').onclick=()=>{const k=cesta();k.m=[];k.ya=[];trasLista();buscarObjeto()};
+$('autoc').onchange=e=>{cesta().auto=e.target.checked;trasLista()};
 $('objeto').oninput=()=>{if(hallado!=null)enfocar(null);else buscarObjeto()};
 
 // ---- Misiones ----
@@ -1044,7 +1055,7 @@ $('buscar').oninput=listar;$('solo').onchange=listar;
 
 // ---- Mapa, idioma, modo y datos ----
 function salidas(){const m=datos();const hayUN=e=>m.ex.some(x=>x.un&&Math.hypot(x.p[0]-e.p[0],x.p[2]-e.p[2])<3);SALIDAS=m&&m.ex.length?m.ex.filter(e=>modo==='pvp-season'?e.un||!/V-Ex/.test(e.n[1])||!hayUN(e):!e.un).map(e=>({id:e.id,n:e.n,f:e.f,pide:e.pide,x:e.p[0],y:e.p[1],z:e.p[2]})).filter(e=>{const[u,v]=aMapa(e),g=15+.1*Math.max(W,H);return entre(u,-g,W+g)&&entre(v,-g,H+g)}):M.salidas}
-function refrescar(){if(!D){hallado=null;viendo=false}salidas();pintaLista();pintaPrecios();pintaBalas();if(destino&&destino.f!=='punto'&&!destino.parada)destino=SALIDAS.find(s=>s.id===destino.id)||SALIDAS.find(s=>lejos(s,destino)<3&&s.f===destino.f)||null;montar();panelCapas();rellenar();listar();preparaFotos();pintaLlaves();cerca();pintarParadas();pintaReq();cartel();pintar()}
+function refrescar(){if(!D&&hallado!=null){hallado=null;if(previo?.por==='busca')volverAVer()}salidas();pintaLista();pintaPrecios();pintaBalas();if(destino&&destino.f!=='punto'&&!destino.parada)destino=SALIDAS.find(s=>s.id===destino.id)||SALIDAS.find(s=>lejos(s,destino)<3&&s.f===destino.f)||null;montar();panelCapas();rellenar();listar();preparaFotos();pintaLlaves();cerca();pintarParadas();pintaReq();cartel();pintar()}
 function ponerMapa(k){
   if(!MAPAS[k])k='gz';M=MAPAS[k];({sitios:SITIOS,plantas:PLANTAS}=M);
   {const[a,b,c,d]=M.b,p=gira(a,b,M.rot),q=gira(c,d,M.rot);U0=Math.min(p[0],q[0]);V0=Math.min(p[1],q[1]);W=Math.abs(p[0]-q[0]);H=Math.abs(p[1]-q[1])}
@@ -1056,7 +1067,7 @@ $('cual').onchange=e=>{ponerMapa(e.target.value);buscarObjeto();e.target.blur()}
 const marca=(i,v)=>$(i).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===String(v)));
 $('idioma').onclick=e=>{if(!e.target.dataset.v)return;idioma=+e.target.dataset.v;guarda('idioma',idioma);marca('idioma',idioma);cerrarFicha();refrescar();buscarObjeto()};
 $('modo').onclick=e=>ponModo(e.target.dataset.v);
-function ponModo(v){if(!v||v===modo)return;modo=v;guarda('modo',modo);cogeMis();marca('modo',modo);D=null;hallado=null;viendo=false;rutaP=[];if(destino?.parada)destino=null;cerrarFicha();refrescar();cargarDatos()}
+function ponModo(v){if(!v||v===modo)return;if(previo?.por==='busca')volverAVer();if(previo)volverAVer();guarda('previo',null);guarda('capas',[...on]);guardaC();modo=v;guarda('modo',modo);cogeMis();marca('modo',modo);D=null;hallado=null;rutaP=[];if(destino?.parada)destino=null;cerrarFicha();refrescar();cargarDatos()}
 let turno=0;
 async function cargarDatos(forzar){
   const mio=++turno,m=modo,nm=MODO[m],c=$('datos');c.replaceChildren(`Cargando datos de ${nm}…`);avisoDatos='Cargando misiones…';let fase='descarga';
