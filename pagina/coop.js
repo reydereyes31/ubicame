@@ -1,6 +1,6 @@
 // ---- Equipo: sala con código para ver a tus compañeros en el mapa ----
-const COOP_URL=''; // dirección del mensajero en Cloudflare, sin la barra final: wss://…workers.dev
-const LETRAS='23456789ABCDEFGHJKMNPQRSTUVWXYZ',COLOR_E=['#4fd1ff','#c79bff','#8dff6a','#ff8a5c','#ff7ad9'],urlE=()=>COOP_URL||carga('coopurl','');
+const COOP_URL='wss://ubicame-mensajero.esfran877.workers.dev'; // dirección del mensajero en Cloudflare, sin la barra final: wss://…workers.dev
+const LETRAS='23456789ABCDEFGHJKMNPQRSTUVWXYZ',COLOR_E=['#4fd1ff','#c79bff','#8dff6a','#ff8a5c','#ff7ad9'],urlE=()=>carga('coopurl','')||COOP_URL;
 const hexE=b=>[...b].map(x=>x.toString(16).padStart(2,'0')).join(''),b64=b=>btoa(String.fromCharCode(...b)),deB64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
 let salaE=carga('sala',null),nombreE=carga('apodo',''),yoE=carga('jugador',''),verE=carga('verequipo',true),wsE=null,claveE_=null,estE='',esperaE=0,relojE=null,pingE=null;const equipo=new Map(); // id -> {n,k,x,y,z,rumbo,t,off}
 if(!/^[0-9a-f]{16}$/.test(yoE)){yoE=hexE(crypto.getRandomValues(new Uint8Array(8)));guarda('jugador',yoE)}
