@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="ubicame-pagina" content="1"><title>Ubícame</title>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="ubicame-pagina" content="2"><title>Ubícame</title>
 <style>
 :root{--bg:#121615;--panel:#1a201e;--line:#323b38;--tx:#efeade;--dim:#a3aca6;--me:#ffd23f;--ex:#7fe08f;--q:#ff9ecb;--tr:#8fc7ff}
 *{box-sizing:border-box}
@@ -728,7 +728,7 @@ async function mirar(){
     const nuevas=(await nombres()).filter(n=>!vistos.has(n)).sort();
     let ok=0;for(const[i,n]of nuevas.entries()){vistos.add(n);if(recibir(n,i===nuevas.length-1)){ok++;if($('borrar').checked)pend.add(n)}}
     if(ok)estado(`Última captura leída a las ${new Date().toLocaleTimeString('es-ES')}.`);
-    for(const n of pend){try{await carpeta.removeEntry(n);pend.delete(n)}catch(e){if(e.name==='NotFoundError')pend.delete(n);else if(e.name==='NotAllowedError'){pend.clear();$('borrar').checked=false;estado('Chrome no me deja borrar capturas. He desactivado esa opción.',1)}}}
+    for(const n of pend){try{await carpeta.removeEntry(n);pend.delete(n)}catch(e){if(e.name==='NotFoundError')pend.delete(n);else if(e.name==='NotAllowedError'){pend.clear();$('borrar').checked=false;guarda('borrar',false);estado('Chrome no me deja borrar capturas. He desactivado esa opción.',1)}}}
     timer=setTimeout(mirar,400);
   }catch(e){carpeta=null;$('conectar').textContent='Elegir carpeta';$('conectar').className='u-main';estado('He perdido el acceso a la carpeta. Vuelve a elegirla.',1)}
 }
@@ -742,7 +742,7 @@ $('conectar').onclick=async()=>{
     previa=h;await vigilar(h);bdPon(h).catch(()=>{});
   }catch(e){if(e.name!=='AbortError')estado('No he podido abrir la carpeta: '+e.message,1)}
 };
-$('borrar').onchange=async e=>{if(e.target.checked&&carpeta){try{if(!await permiso(carpeta,'readwrite'))throw 0}catch{e.target.checked=false;estado('Sin permiso para borrar, las capturas se quedan en la carpeta.',1)}}};
+$('borrar').onchange=async e=>{if(e.target.checked&&carpeta){try{if(!await permiso(carpeta,'readwrite'))throw 0}catch{e.target.checked=false;estado('Sin permiso para borrar, las capturas se quedan en la carpeta.',1)}}guarda('borrar',e.target.checked)};
 bdLee().then(h=>{if(h){previa=h;$('conectar').textContent='Reconectar carpeta';estado(`La última vez usaste "${h.name}".`);h.queryPermission?.({mode:$('borrar').checked?'readwrite':'read'}).then(p=>{if(p==='granted')vigilar(h)}).catch(()=>{})}}).catch(()=>{});
 
 
@@ -1075,6 +1075,8 @@ async function cargarDatos(forzar){
 }
 const verVol=()=>{$('volumen').value=volumen;$('volt').textContent=volumen+' %'};
 $('volumen').oninput=e=>{volumen=+e.target.value;verVol()};$('volumen').onchange=()=>{guarda('volumen',volumen);decir('Así de alto te hablo')};
+for(const i of['borrar','paqui','solo']){$(i).checked=carga(i,false);$(i).addEventListener('change',e=>{if(i!=='borrar')guarda(i,e.target.checked)})}
+for(const i of['porden','borden','kver','largo']){const v=carga(i,null),e=$(i);if([...e.options].some(o=>o.value===v))e.value=v;e.addEventListener('change',()=>guarda(i,e.value))}
 for(const i of['voz','vozm','vozc','vozt','auto','automis']){$(i).checked=carga(i,true);$(i).addEventListener('change',e=>guarda(i,e.target.checked))}
 verVol();marca('idioma',idioma);marca('modo',modo);ponerMapa(carga('mapa','gz'));hoja(carga('hoja','raid'));reloj();inicio();
 (async()=>{try{const b=Uint8Array.from(atob($('cajas').textContent.trim()),c=>c.charCodeAt(0));CAJAS=await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).json()}catch(e){console.error(e)}cargarDatos()})();
