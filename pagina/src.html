@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="ubicame-pagina" content="12"><title>Ubícame</title>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="ubicame-pagina" content="13"><title>Ubícame</title>
 <style>
 :root{--bg:#121615;--panel:#1a201e;--line:#323b38;--tx:#efeade;--dim:#a3aca6;--me:#ffd23f;--ex:#7fe08f;--q:#ff9ecb;--tr:#8fc7ff}
 *{box-sizing:border-box}
@@ -1190,7 +1190,7 @@ function ponerMapa(k){
   if(!MAPAS[k])k='gz';M=MAPAS[k];({sitios:SITIOS,plantas:PLANTAS}=M);
   {const[a,b,c,d]=M.b,p=gira(a,b,M.rot),q=gira(c,d,M.rot);U0=Math.min(p[0],q[0]);V0=Math.min(p[1],q[1]);W=Math.abs(p[0]-q[0]);H=Math.abs(p[1]-q[1])}
   $('cual').value=k;guarda('mapa',k);nomMapa();queueMicrotask(pintaGoons);capaVista=null;$('base').innerHTML=M.tiles?'':document.getElementById('u-svg-'+k).textContent;
-  svg.setAttribute('aria-label','Mapa de '+M.nombre);cerrarFicha();destino=null;salidas();vaciar();refrescar();  const f=[!!carpeta,!!regs,!!previa,!!previaR,modo,M?.k,!!raid].join();if(f===firma)return;firma=f;();aviso('');todo();
+  svg.setAttribute('aria-label','Mapa de '+M.nombre);cerrarFicha();destino=null;salidas();vaciar();refrescar();inicio();aviso('');todo();
 }
 for(const k in MAPAS)$('cual').add(new Option(MAPAS[k].nombre,k));
 $('cual').onchange=e=>{ponerMapa(e.target.value);buscarObjeto();e.target.blur()};

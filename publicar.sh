@@ -4,8 +4,9 @@
 # Antes: subir el número de ubicame-pagina en pagina/src.html y, si cambia motor/, el de motorV en motor/main.go.
 set -e
 cd "$(dirname "$0")"
-(cd pagina && python3 build.py && mv ubicame.html ../publicado/ubicame.html)
-./comprueba.sh publicado/ubicame.html
+(cd pagina && python3 build.py)
+./comprueba.sh pagina/ubicame.html # si falla, se para aquí y publicado/ no se toca
+mv pagina/ubicame.html publicado/ubicame.html
 M=$(sed -n 's/^[[:space:]]*motorV *= *\([0-9]*\).*/\1/p' motor/main.go)
 P=$(sed -n 's/.*name="ubicame-pagina" content="\([0-9]*\)".*/\1/p' pagina/src.html)
 A=$(python3 -c "import json;print(json.load(open('publicado/version.json'))['motor'])" 2>/dev/null || echo 0)
