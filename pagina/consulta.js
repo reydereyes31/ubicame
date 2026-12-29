@@ -73,10 +73,14 @@ const PINTA_W={armaduras:pintaEq,medicina:pintaMed,jefes:pintaJefes};
 function pintaConsulta(){const h=document.querySelector('#u-ancho [data-hoja]:not([hidden])');if(!$('ancho').hidden&&h)PINTA_W[h.dataset.hoja]?.()}
 
 // Tira de arriba: dónde estás mientras consultas
-const tira=()=>{$('tirap').textContent=yo?$('donde').textContent:M?.nombre||'';$('tirad').textContent=yo&&destino?`${nom(destino.n)} a ${$('dist').textContent}, ${$('giro').textContent.replace(/^./,c=>c.toLowerCase())}`:'';$('tirat').textContent=raid?$('tiempo').textContent:''};
-{const o=new MutationObserver(tira);for(const i of['donde','dist','giro','tiempo','chip'])o.observe($(i),{childList:true,characterData:true,subtree:true})}
+const tira=()=>{$('tirap').textContent=yo?$('donde').textContent:M?.nombre||'';$('tirad').textContent=yo&&destino?`${nom(destino.n)} a ${$('dist').textContent}, ${$('giro').textContent.replace(/^./,c=>c.toLowerCase())}`:'';$('tirat').textContent=raid?$('tiempo').textContent:'';for(const[a,b]of[['minip','tirap'],['minid','tirad'],['minit','tirat']])$(a).textContent=$(b).textContent;if(!yo)$('minip').textContent='Sin posición todavía';const f=$('punta').getAttribute('transform')||'';$('minif').setAttribute('transform',f);$('minif').parentNode.style.display=yo&&destino?'':'none'};
+{const o=new MutationObserver(tira);for(const i of['donde','dist','giro','tiempo','chip'])o.observe($(i),{childList:true,characterData:true,subtree:true});o.observe($('punta'),{attributes:true})}
 $('volver').onclick=()=>hoja(previaH);
-document.querySelectorAll('.u-lateral').forEach(b=>b.onclick=()=>{const v=!document.body.classList.contains('u-corto');document.body.classList.toggle('u-corto',v);guarda('corto',v);b.setAttribute('aria-expanded',!v)});
+// Plegar el panel de la derecha: el mapa gana sitio sin cambiar de zoom, y arriba queda un resumen
+function conSitio(f){const k=vista.w/tam().w;f();vista.w=k*tam().w;if($('seguir').getAttribute('aria-pressed')==='true')return yo?(centrar(),pintar()):todo();pintar()}
+function ponPanel(v){const b=$('pliega'),t=v?'Plegar el panel':'Abrir el panel';if(v===document.body.classList.contains('u-sinp')){conSitio(()=>document.body.classList.toggle('u-sinp',!v));guarda('sinpanel',!v)}b.title=t;b.setAttribute('aria-label',t);b.setAttribute('aria-expanded',v)}
+$('pliega').onclick=()=>ponPanel(document.body.classList.contains('u-sinp'));$('mini').onclick=()=>{ponPanel(true);$('pliega').focus()};
+document.querySelectorAll('.u-lateral').forEach(b=>b.onclick=()=>{const v=!document.body.classList.contains('u-corto');conSitio(()=>document.body.classList.toggle('u-corto',v));guarda('corto',v);b.setAttribute('aria-expanded',!v)});
 {const v=carga('corto',innerWidth<1300);document.body.classList.toggle('u-corto',v);document.querySelector('.u-lateral').setAttribute('aria-expanded',!v)}
 
 // Buscador para todo

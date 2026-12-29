@@ -103,7 +103,7 @@ function abreMision(id){
 
 // Goons
 function pintaGoons(){
-  const g=D?.goon?.filter(x=>MAPAS[x[0]])||[],c=$('goons'),t=$('jgoons'),u=g[0];c.hidden=!(u&&u[0]===M.k&&Date.now()-u[1]<6*36e5);if(!c.hidden)c.textContent=`Ojo: los Goons se vieron aquí ${hace(u[1])}.`;
+  const g=D?.goon?.filter(x=>MAPAS[x[0]])||[],c=$('goons'),t=$('jgoons'),u=g[0];c.hidden=!(u&&u[0]===M.k&&Date.now()-u[1]<6*36e5);$('minig').hidden=c.hidden;if(!c.hidden)c.textContent=`Ojo: los Goons se vieron aquí ${hace(u[1])}.`;
   t.replaceChildren();if(!g.length){t.append(parrafo('Nadie ha avisado de los Goons últimamente en este modo.'));return}const h=document.createElement('h2'),l=document.createElement('div');h.textContent='Dónde se han visto los Goons';l.className='u-gool';g.slice(0,6).forEach(([k,q],i)=>{const b=boton('',()=>{ponerMapa(k);buscarObjeto();hoja('raid')}),e=document.createElement('small');b.textContent=MAPAS[k].nombre;e.textContent=hace(q);b.append(e);if(!i)b.className='u-main';l.append(b)});t.append(h,l,parrafo('Son avisos de jugadores en tarkov.dev. Cambian de mapa a menudo, así que fíate solo de los recientes.'))}
 async function traeGoons(){if(!D)return;const d=D,m=modo;try{const j=await fetch(`https://json.tarkov.dev/${m}/maps`,{cache:'no-cache'}).then(r=>r.json()),x={};for(const k in MAPAS)MAPAS[k].ids.forEach(i=>x[i]=k);if(D===d){D.goon=goonesDe(j.data,x);pintaGoons()}}catch{}}
 setInterval(traeGoons,36e5);setInterval(pintaGoons,6e4);
