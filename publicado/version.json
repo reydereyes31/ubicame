@@ -1,12 +1,12 @@
 {
  "motor": 1,
  "motorSha": "684a5bbbc617d4dec79077fa0f5b7bdf829aa00494f27d112466b037f3c8a010",
- "pagina": 16,
- "paginaSha": "37958e2d5bd7fd1cab1663e8a1c151f6b24df5de61d0779973bc023261173818",
+ "pagina": 17,
+ "paginaSha": "364e9dd827937790dc1e4de4fad1a56591260bad30ec6e8096f8aab45cdc2d6f",
  "minMotor": 1,
  "novedades": [
-  "Vendedores: ficha con foto, todo lo que vende y sus trueques, nivel a nivel",
-  "A quién vender cada cosa, con lo que paga cada uno según tu nivel con él",
-  "Fotos de los objetos en el buscador, la lista, las fichas y las tablas"
+  "Ítems: todos los objetos del juego con foto, por categorías",
+  "Las misiones que aceptan cualquiera de una categoría te enseñan cuáles valen y dónde salen más",
+  "El buscador encuentra también categorías: escribe herramientas o médicos"
  ]
 }
