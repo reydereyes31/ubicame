@@ -62,5 +62,5 @@ function compactar(R,indice,cajas){
   const tasa=I.data.fleaMarket?.sellOfferFeeRate||.05;
   const tipos={};for(const c of Object.values(md.lootContainers))tipos[c.normalizedName]??=tm(c.name);
   const cj=(cajas||[]).map(obj);
-  return{v:15,eq,md:med,jf,jt,kl,am,ar,t:Date.now(),px,tasa,objs,tipos,mapas,lista,cj};
+  return{v:16,eq,md:med,jf,jt,kl,am,ar,t:Date.now(),px,tasa,objs,tipos,mapas,lista,cj};
 }
